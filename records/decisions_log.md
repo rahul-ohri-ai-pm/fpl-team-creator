@@ -1618,3 +1618,10 @@ Reviewed `/score-calibrate` against the GW1–8 backtest (7 evaluated weeks, mea
 ### GW12 final, as played — 2026-11-27 (from app screenshot)
 
 User played **Palmer → Tavernier** (BOU, £6.8m), 1 FT, no hit; bank £4.1m; not the recommended Wirtz. XI: Kinský; Konsa, Ajayi, Van Hecke, De Cuyper; Rogers, Groß, Tavernier; Evanilson, Jackson (C), Haaland (V). Bench: Raya, Tzolis, Hall, Scott. Model had this as the weakest of the three options (about -0.6 vs Palmer this week; 5-GW 336.5 after a planned GW13 hit vs 344 for Wirtz); recorded as played. Chelsea down to 1 (Rogers). Prediction re-recorded to match.
+
+## GW13 weekly review — 2026-12-01 (deadline 18:30Z)
+
+- **Recommendation (advisory):** Scott (BOU, £5.9m) → Wirtz (LIV, £7.7m), 1 FT, no hit; bank £4.0m → £2.2m. Optimizer net 56.08 vs hold 52.41; the planner's no-hit first move is the same. Wirtz C (7.09), Evanilson V. No injury flags in the squad.
+- Planner's hit option (Scott → Hill plus De Cuyper → Wirtz) buys +3.2 over 5 GW, under the hit rule, so no hit. Chips on hold; Bench Boost flagged for GW14/15 only; no blank or double GWs.
+- Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 3.25.
+- League: 19th, 657; 85 behind 5th (742), 115 behind leader (772). GW12 vs leader: 56–50, both Jackson C (2 pts), 8 common players. Leader's differentials: Calafiori, Isak, Dewsbury-Hall. Gap is accumulated, not this week.

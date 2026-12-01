@@ -642,3 +642,11 @@ Real 64 (no hit) vs predicted 66.1 (error -2.1, MAE 2.58). Biggest misses: Groß
 ## GW11 review — 2026-11-27
 
 Real 33 (no hit) vs predicted 68.2 (error -35.2, MAE 2.71): the worst miss since GW3. League-wide low week (average 35, top 106; our mini-league leader scored 39), so about half of it is the week, not the model. Biggest misses: Jackson C 8.3 → 2 (72 mins), Ngoyo 6.9 → 1 (90 mins), Raya 5.3 → 1. Haaland also 2. Captain blank for a fourth straight week. Over GW1–11 (10 evaluated): mean predicted 66.3 vs actual 54.7, mean error -11.6, MAE 14.1. Over-prediction persists, but is driven by a few collapse weeks (GW3, GW8, GW11) rather than per-player bias (per-player MAE stable at ~2.7). Still no weight change; the flat scale-down test noted after GW10 is the open item.
+
+## GW12 review — 2026-12-01
+
+Engine: predicted 60.3 vs 53 (error -7.3, MAE 2.93); the league table shows 56 for the entry, so the live-data total is 3 short of the official one (likely bonus points settling after the check). Played Palmer → Tavernier, 1 FT, no hit. Biggest misses: Hall 2.2 → 10 (benched at 75%), Tavernier 4.3 → 10, Haaland 3.4 → 9, all under-predicted; Jackson C 2 for the fourth week running (captain points GW8–12: 8, 2, 2, 2, 2).
+
+## Backtest GW1–12 — 2026-12-01
+
+11 evaluated gameweeks (GW2 has no prediction). Mean predicted 65.7 vs actual 54.6, mean error -11.2, MAE 13.5. Errors: -7.5, -43.7, +3.5, -14.1, +0.4, +3.8, -25.5, +4.9, -2.1, -35.2, -7.3. Starter bias is -0.69 per starter over 121 starter-appearances; over GW4–12 (post form-shrinkage fix) starters predicted 5.08 vs actual 4.66, a ratio of 0.917 over 99 appearances, i.e. about 8% over-prediction, broad rather than concentrated. The large team misses (GW3, GW8, GW11) are the tail; GW11 was league-wide low (average 35). A flat scale of about 0.92 on `score` would remove the starter bias, and leave optimizer rankings unchanged since it is uniform. Not applied: evidence is consistent but the effect is on totals only, and one more week at least before `/score-calibrate`. Captain note: captains GW4–12 scored [2, 6, 6, 13, 8, 2, 2, 2, 2], below the ~7–8 predicted; four straight blanks looks like variance, not a Jackson-specific signal.
