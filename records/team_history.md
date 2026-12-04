@@ -610,3 +610,7 @@ Supersedes the entries above. Bank £4.1m, 1 FT used, no chip (Wildcard used GW4
 ## GW13 squad (advisory, 2026-12-01)
 
 Bank £2.2m, 1 FT, no chip. After Scott → Wirtz. XI: Kinský; Ngoyo, Hall, Van Hecke, Ajayi; Tavernier, Wirtz (C), Groß; Jackson, Evanilson (V), Haaland. Bench: Raya, Tzolis, De Cuyper, Rogers.
+
+## GW14 squad (advisory, 2026-12-04)
+
+Bank £2.1m, 1 FT, no chip. After Tzolis → Barnes. XI: Kinský; Hall, Van Hecke, De Cuyper; Tavernier, Wirtz (C), Groß, Barnes (V); Jackson, Evanilson, Haaland. Bench: Raya, Ngoyo, Rogers, Ajayi.

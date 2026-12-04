@@ -1625,3 +1625,14 @@ User played **Palmer → Tavernier** (BOU, £6.8m), 1 FT, no hit; bank £4.1m; n
 - Planner's hit option (Scott → Hill plus De Cuyper → Wirtz) buys +3.2 over 5 GW, under the hit rule, so no hit. Chips on hold; Bench Boost flagged for GW14/15 only; no blank or double GWs.
 - Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 3.25.
 - League: 19th, 657; 85 behind 5th (742), 115 behind leader (772). GW12 vs leader: 56–50, both Jackson C (2 pts), 8 common players. Leader's differentials: Calafiori, Isak, Dewsbury-Hall. Gap is accumulated, not this week.
+
+## Model calibration — 2026-12-04
+
+Applied `SCORE_CALIBRATION = 0.92` in `engine/score.py` (flat multiplier on predicted score, `base` and `base_fit`). Evidence: the GW1-12 backtest in `gameweek_reviews.md` (2026-12-01): GW4-12 starters 5.08 predicted vs 4.66 actual (0.917, n=99), broad not availability-driven. Projected on GW4-12 team totals: mean error +7.96 -> +2.84, MAE 10.77 -> 10.81 (scatter unchanged). Rankings unchanged. Nine post-fix weeks, one fitted number: reasonable, not proven. Took effect with the GW14 run; no past gameweek re-scored. Tests updated (4 expectations scaled by the constant), 158 pass. GW1-13 predictions are on the old scale.
+
+## GW14 weekly review — 2026-12-04 (deadline 2026-12-05 11:00Z)
+
+- **Recommendation (advisory):** Tzolis (ARS, £6.1m) → Barnes (NEW, £6.2m), 1 FT, no hit; bank £2.2m → £2.1m. Net 51.88 vs hold 49.01 on the calibrated scale; optimizer and planner agree. Wirtz C, Barnes V. No injury flags. Chips on hold (no blank/double GWs).
+- Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 2.7.
+- GW13 is not finished yet (provisional engine total 51 vs 61.2 predicted, uncounted); evaluate it next run.
+- League: see standings in the run summary; GW12 comparison vs leader stands (both Jackson C).

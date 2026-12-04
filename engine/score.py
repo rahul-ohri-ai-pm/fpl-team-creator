@@ -55,6 +55,16 @@ XGI_MIN_MINUTES = 900
 # transition's optimum literally.
 FORM_SHRINKAGE_K = 10
 
+# Flat calibration of every predicted score. Over GW4-12 (99 starter appearances,
+# post form-shrinkage fix) starters were predicted at 5.08 and scored 4.66, a ratio of
+# 0.917, i.e. a broad ~8% over-prediction not tied to availability (injury_mult already
+# covers that). A uniform factor leaves optimizer rankings unchanged and only brings
+# team totals in line with what the squad banks (mean team-total error GW4-12
+# +7.96 -> +2.84; MAE unchanged, the remaining scatter is week-to-week noise).
+# Re-fit from records/gameweek_reviews.md as gameweeks accumulate; do not stack with
+# other uniform scalings.
+SCORE_CALIBRATION = 0.92
+
 
 def _finished_events(bootstrap) -> int:
     """Games played so far this season. 0 pre-season/early season - callers must
@@ -453,7 +463,7 @@ def score_players(bootstrap, fixtures, next_event: int, risk_profile: str = "saf
         ease_mult = 0.8 + ease * 0.4  # 0.8 .. 1.2
         ownership = float(p["selected_by_percent"] or 0)
 
-        predicted = form * ease_mult * reliability * injury_mult
+        predicted = SCORE_CALIBRATION * form * ease_mult * reliability * injury_mult
 
         out[p["id"]] = {
             # Predicted points, and nothing else. Summing these across an XI gives a
@@ -462,11 +472,11 @@ def score_players(bootstrap, fixtures, next_event: int, risk_profile: str = "saf
             # Points per fixture *before* any fixture adjustment. `horizon_scores`
             # re-applies its own per-gameweek ease on top of this, so the two can't
             # drift apart the way a re-derived copy would.
-            "base": round(form * reliability * injury_mult, 4),
+            "base": round(SCORE_CALIBRATION * form * reliability * injury_mult, 4),
             # `base` with the player-level injury flag taken out (club-level doubt
             # kept). `engine/planner.py` uses it for gameweeks after a flagged
             # player's published return date, where this week's 0% no longer applies.
-            "base_fit": round(form * reliability * (club_avail if club_avail is not None else 1.0), 4),
+            "base_fit": round(SCORE_CALIBRATION * form * reliability * (club_avail if club_avail is not None else 1.0), 4),
             # Signed -1..1 ownership preference, applied only as a tiebreak.
             "tiebreak": round((ownership / 100) * ownership_weight, 4),
             "pos": pos,

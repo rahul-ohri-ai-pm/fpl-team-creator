@@ -11,7 +11,7 @@ fallback logic shows up directly in the asserted score.
 import pytest
 
 from engine import preseason as ps
-from engine.score import score_players
+from engine.score import SCORE_CALIBRATION, score_players
 
 
 def element(ppg="5.0", form="0.0"):
@@ -41,7 +41,7 @@ def score_of(el, finished):
 
 def test_zero_finished_events_falls_back_to_points_per_game():
     """Pre-season: form is legitimately 0 for everyone - use ppg instead."""
-    assert score_of(element(ppg="5.0", form="0.0"), finished=0) == pytest.approx(5.0)
+    assert score_of(element(ppg="5.0", form="0.0"), finished=0) == pytest.approx(5.0 * SCORE_CALIBRATION, abs=0.01)
 
 
 def test_finished_events_does_not_fall_back_even_when_form_is_zero():
@@ -53,7 +53,7 @@ def test_finished_events_does_not_fall_back_even_when_form_is_zero():
 def test_finished_events_uses_the_real_nonzero_form_not_ppg():
     """Regression guard: mid-season with a nonzero form must use form, not ppg,
     even when ppg is larger - catches any accidental revert to `form or ppg`."""
-    assert score_of(element(ppg="8.0", form="2.0"), finished=10) == pytest.approx(2.0)
+    assert score_of(element(ppg="8.0", form="2.0"), finished=10) == pytest.approx(2.0 * SCORE_CALIBRATION, abs=0.01)
 
 
 # --- form shrinkage toward a price-implied prior -----------------------------
@@ -95,7 +95,7 @@ def test_form_shrinks_toward_the_price_implied_prior_early_season():
     b = bootstrap_with_pool(target, finished=2)
     scored = score_players(b, NO_FIXTURES, next_event=3, risk_profile="safe")
     expected = (2 * 0.0 + 10 * 5.0) / (2 + 10)  # FORM_SHRINKAGE_K == 10
-    assert scored[1]["score"] == pytest.approx(expected, abs=0.01)
+    assert scored[1]["score"] == pytest.approx(expected * SCORE_CALIBRATION, abs=0.01)
     assert scored[1]["score"] > 0.0
 
 
@@ -116,4 +116,4 @@ def test_no_shrinkage_when_the_position_has_no_fitted_prior():
     target["element_type"] = 3
     b = bootstrap_with_pool(target, finished=2, pool_etype=1)
     scored = score_players(b, NO_FIXTURES, next_event=3, risk_profile="safe")
-    assert scored[1]["score"] == pytest.approx(6.0, abs=0.01)
+    assert scored[1]["score"] == pytest.approx(6.0 * SCORE_CALIBRATION, abs=0.01)

@@ -146,3 +146,7 @@ MID/FWD, a player's own recent points barely predict next week's (correlation â‰
 to act on; re-run it each week (`python engine/ceiling_signal_backtest.py --from N --to N+1`) and
 append to the log â€” a change to `engine/score.py`'s MID/FWD `form` term still goes through
 `/score-calibrate` once the pattern holds across a few gameweeks.
+
+## Live calibration factor (added 2026-12-04)
+
+`engine/score.py`'s `SCORE_CALIBRATION = 0.92` multiplies every predicted score (and `base` / `base_fit`, so the planner agrees). Evidence: GW4-12 starters predicted 5.08 vs actual 4.66 (ratio 0.917, 99 appearances); team-total mean error +7.96 -> +2.84, MAE unchanged. Uniform, so optimizer rankings are unchanged. Predictions recorded from GW14 on are on this scale; GW1-13 predictions are not and should not be pooled with them when re-fitting.
