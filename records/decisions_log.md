@@ -1636,3 +1636,9 @@ Applied `SCORE_CALIBRATION = 0.92` in `engine/score.py` (flat multiplier on pred
 - Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 2.7.
 - GW13 is not finished yet (provisional engine total 51 vs 61.2 predicted, uncounted); evaluate it next run.
 - League: see standings in the run summary; GW12 comparison vs leader stands (both Jackson C).
+
+## GW15 weekly review — 2026-12-12 (deadline 13:30Z)
+
+- **Recommendation (advisory):** Jackson (AVL) → Calvert-Lewin (LEE, £6.3m), 1 FT, no hit; bank £2.1m. Net 50.99. Planner agrees on the no-hit move; its Groß → Ouattara hit buys +4.1 over 5 GW, not enough to clear the hit rule. Wirtz C, Barnes V. No injury flags. Chips on hold (no blank/double GWs).
+- Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 1.7, 3 infeasible.
+- League: 19th, 742; 102 behind 5th (844), 130 behind leader (872). GW14 vs leader 38–48: we captained Haaland, they Tavernier; 9 common players; their differentials Barry, Tzolakis; ours Raya, Evanilson. Gap is accumulated.

@@ -614,3 +614,7 @@ Bank £2.2m, 1 FT, no chip. After Scott → Wirtz. XI: Kinský; Ngoyo, Hall, Van
 ## GW14 squad (advisory, 2026-12-04)
 
 Bank £2.1m, 1 FT, no chip. After Tzolis → Barnes. XI: Kinský; Hall, Van Hecke, De Cuyper; Tavernier, Wirtz (C), Groß, Barnes (V); Jackson, Evanilson, Haaland. Bench: Raya, Ngoyo, Rogers, Ajayi.
+
+## GW15 squad (advisory, after Jackson → Calvert-Lewin) — 2026-12-12
+
+Bank £2.1m→£1.5m approx; 1 FT; no chip. XI: Kinský; Ajayi, De Cuyper, Hall, Van Hecke; Tavernier, Wirtz (C), Barnes (V); Evanilson, Calvert-Lewin, Haaland. Bench: Raya, Konsa, Groß, Rogers.
