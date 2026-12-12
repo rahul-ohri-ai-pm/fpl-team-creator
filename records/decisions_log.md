@@ -1642,3 +1642,7 @@ Applied `SCORE_CALIBRATION = 0.92` in `engine/score.py` (flat multiplier on pred
 - **Recommendation (advisory):** Jackson (AVL) → Calvert-Lewin (LEE, £6.3m), 1 FT, no hit; bank £2.1m. Net 50.99. Planner agrees on the no-hit move; its Groß → Ouattara hit buys +4.1 over 5 GW, not enough to clear the hit rule. Wirtz C, Barnes V. No injury flags. Chips on hold (no blank/double GWs).
 - Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 1.7, 3 infeasible.
 - League: 19th, 742; 102 behind 5th (844), 130 behind leader (872). GW14 vs leader 38–48: we captained Haaland, they Tavernier; 9 common players; their differentials Barry, Tzolakis; ours Raya, Evanilson. Gap is accumulated.
+
+### GW15 update — 2026-12-12: user keeps Jackson (AVL v Coventry)
+
+User override: Jackson stays (model scores him 2.68, benched). Next-best no-hit move: Groß (BHA) → Ouattara (BRE, £6.2m), +2.3 over hold (hold 48.46); the planner's first move was the same. Prediction re-recorded on that squad (model lineup; if Jackson starts the actual XI differs).
