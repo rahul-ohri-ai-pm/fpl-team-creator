@@ -618,3 +618,7 @@ Bank £2.1m, 1 FT, no chip. After Tzolis → Barnes. XI: Kinský; Hall, Van Heck
 ## GW15 squad (advisory, after Jackson → Calvert-Lewin) — 2026-12-12
 
 Bank £2.1m→£1.5m approx; 1 FT; no chip. XI: Kinský; Ajayi, De Cuyper, Hall, Van Hecke; Tavernier, Wirtz (C), Barnes (V); Evanilson, Calvert-Lewin, Haaland. Bench: Raya, Konsa, Groß, Rogers.
+
+## GW16 squad (advisory, after Van Hecke → Hill) — 2026-12-19
+
+Bank ~£1.3m (check app), 1 FT, no chip. XI: Raya; Hill, Ajayi, Vušković; Tavernier, Groß, Rogers, Wirtz, Barnes... see decisions_log for the formation; Captain Hill / Wirtz vice (model), Jackson, Haaland, Evanilson up front/bench per lineup.

@@ -654,3 +654,7 @@ Engine: predicted 60.3 vs 53 (error -7.3, MAE 2.93); the league table shows 56 f
 ## GW13 and GW14 review — 2026-12-12
 
 GW13: real 51 (engine) vs predicted 61.2 (error -10.2, MAE 2.52); Van Hecke 0 (45 mins), Tavernier 1, Konsa auto-subbed out. GW14 (on the 0.92 scale): real 33 engine / 38 official vs predicted 57.0 (error -24.0, MAE 2.39). Wirtz 2, Barnes 2, both starters; captain actually played was Haaland (2), not the recorded Wirtz. GW14 is a low-ish week for the league (mini-league leader 48). Captain points GW8-14 stay well under the ~7 predicted. Calibration after the 0.92 scale: still over-predicting at team level in the weeks measured, but per-player MAE is stable (~2.4); no further retune on two weeks.
+
+## GW15 review — 2026-12-19
+
+Real 65 engine (64 official) vs predicted 55.4 (error +9.6, MAE 4.06, the model under-predicted). Jackson 2.7 → 20 (came on as an auto-sub for Van Hecke), Rogers 3.1 → 10, Hall 3.7 → 9. Captain Wirtz 3 (fifth straight sub-par armband). The recorded squad (Groß→Ouattara) was not what was played: the entry actually held Vušković, Groß and Jackson, so the prediction compares a different squad; per-player MAE is the usable part. Error signs flip week to week (-24.0, +9.6), so no retune.

@@ -1646,3 +1646,9 @@ Applied `SCORE_CALIBRATION = 0.92` in `engine/score.py` (flat multiplier on pred
 ### GW15 update — 2026-12-12: user keeps Jackson (AVL v Coventry)
 
 User override: Jackson stays (model scores him 2.68, benched). Next-best no-hit move: Groß (BHA) → Ouattara (BRE, £6.2m), +2.3 over hold (hold 48.46); the planner's first move was the same. Prediction re-recorded on that squad (model lineup; if Jackson starts the actual XI differs).
+
+## GW16 weekly review — 2026-12-19 (deadline 11:00Z)
+
+- **Recommendation (advisory):** Van Hecke (TOT) → Hill (BOU, £5.9m), 1 FT, no hit; bank £1.3m. Net 52.07 vs hold 49.96; planner's first move is the same. Model captain Hill (5.83) is a hair above Wirtz (5.71); Wirtz is the safer armband, Hill the model pick. Recorded as the model's pick (C Hill, V Wirtz). No injury flags; chips on hold (no blank/double GWs).
+- Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 1.35, 3 infeasible.
+- League: 19th, 806; 90 behind 5th (896), 137 behind leader (943, Sinclairs11). GW15 vs Gangs of xGpur (3rd): 64–67, both captained Wirtz, 7 common players; their differentials Gibbs-White, Calafiori, Barry, Verbruggen. Close week, large accumulated gap.
