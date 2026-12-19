@@ -622,3 +622,5 @@ Bank £2.1m→£1.5m approx; 1 FT; no chip. XI: Kinský; Ajayi, De Cuyper, Hall,
 ## GW16 squad (advisory, after Van Hecke → Hill) — 2026-12-19
 
 Bank ~£1.3m (check app), 1 FT, no chip. XI: Raya; Hill, Ajayi, Vušković; Tavernier, Groß, Rogers, Wirtz, Barnes... see decisions_log for the formation; Captain Hill / Wirtz vice (model), Jackson, Haaland, Evanilson up front/bench per lineup.
+
+Correction to the GW16 entry above: formation 3-5-2. XI: Raya; Hill, Vušković, Ajayi; Tavernier, Groß, Rogers, Wirtz (V), Barnes; Jackson, Haaland. Hill is captain. Bench: Evanilson, De Cuyper, Hall, Kinský.
