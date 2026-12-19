@@ -1652,3 +1652,7 @@ User override: Jackson stays (model scores him 2.68, benched). Next-best no-hit 
 - **Recommendation (advisory):** Van Hecke (TOT) → Hill (BOU, £5.9m), 1 FT, no hit; bank £1.3m. Net 52.07 vs hold 49.96; planner's first move is the same. Model captain Hill (5.83) is a hair above Wirtz (5.71); Wirtz is the safer armband, Hill the model pick. Recorded as the model's pick (C Hill, V Wirtz). No injury flags; chips on hold (no blank/double GWs).
 - Loyalty: CHE 1/3 (Rogers); floor 1 costs 0, 2 costs 1.35, 3 infeasible.
 - League: 19th, 806; 90 behind 5th (896), 137 behind leader (943, Sinclairs11). GW15 vs Gangs of xGpur (3rd): 64–67, both captained Wirtz, 7 common players; their differentials Gibbs-White, Calafiori, Barry, Verbruggen. Close week, large accumulated gap.
+
+### GW16 update — 2026-12-19: Van Hecke → Hill played; lineup fix
+
+App screenshot showed Van Hecke → Hill made, but Wirtz and Barnes on the bench with Evanilson, Haaland (C) and Rogers (V) starting. Advised XI: Hall in for Ajayi (Hull at Man City; model scores Ajayi 3.88 vs Hall 3.87, so the swap is free), Wirtz and Barnes back in the XI, Evanilson to the bench. Captain: Hill (model 5.83) or Wirtz (5.71), near-tied. Note: the model barely penalises a tough away fixture for a defender, so a fixture-based override like this is a judgement call; worth testing in the next backtest. Prediction re-recorded.
