@@ -1656,3 +1656,7 @@ User override: Jackson stays (model scores him 2.68, benched). Next-best no-hit 
 ### GW16 update — 2026-12-19: Van Hecke → Hill played; lineup fix
 
 App screenshot showed Van Hecke → Hill made, but Wirtz and Barnes on the bench with Evanilson, Haaland (C) and Rogers (V) starting. Advised XI: Hall in for Ajayi (Hull at Man City; model scores Ajayi 3.88 vs Hall 3.87, so the swap is free), Wirtz and Barnes back in the XI, Evanilson to the bench. Captain: Hill (model 5.83) or Wirtz (5.71), near-tied. Note: the model barely penalises a tough away fixture for a defender, so a fixture-based override like this is a judgement call; worth testing in the next backtest. Prediction re-recorded.
+
+### GW16 final, as played — 2026-12-19 (from app screenshot)
+
+User played **Van Hecke → Hill**, 1 FT, no hit. XI (4-4-2): Raya; Vušković, Hall, De Cuyper, Hill; Tavernier, Rogers (V), Groß, Wirtz; Evanilson, Haaland (C). Bench: Kinský, Barnes, Jackson, Ajayi. Differs from the advised XI: Haaland C (not Hill), Barnes and Jackson benched for De Cuyper and Evanilson, Rogers vice. Prediction re-recorded to match.
