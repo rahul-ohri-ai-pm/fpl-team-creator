@@ -1660,3 +1660,7 @@ App screenshot showed Van Hecke → Hill made, but Wirtz and Barnes on the bench
 ### GW16 final, as played — 2026-12-19 (from app screenshot)
 
 User played **Van Hecke → Hill**, 1 FT, no hit. XI (4-4-2): Raya; Vušković, Hall, De Cuyper, Hill; Tavernier, Rogers (V), Groß, Wirtz; Evanilson, Haaland (C). Bench: Kinský, Barnes, Jackson, Ajayi. Differs from the advised XI: Haaland C (not Hill), Barnes and Jackson benched for De Cuyper and Evanilson, Rogers vice. Prediction re-recorded to match.
+
+### Chip expiry correction — 2026-12-19
+
+Earlier advice to "hold all chips for a double/blank GW" was wrong: bootstrap `chips` shows Free Hit, Bench Boost, Triple Captain (and the first Wildcard) are valid GW1–19 only (stop_event 19; a second set opens GW20). Unused first-half chips are lost after the GW19 deadline (2027-01-01). Remaining: FH, BB, 3xc across GW16–19, one chip per gameweek. Planner chip values (GW16/17/18/19): BB 14.4/14.4/13.9/13.7, TC 5.8/5.7/6.0/6.2, FH 6.0/5.0/3.0/1.6. Best use of the three on those numbers: FH GW16 (its value decays fastest), BB GW17, TC GW19. `engine/planner.py` doesn't model expiry yet (it only knows wildcard #2 opens GW20).
