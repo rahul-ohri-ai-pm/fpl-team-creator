@@ -7,7 +7,7 @@ import datetime as dt
 
 from engine.optimize import optimal_squad
 from engine.planner import (
-    chip_calendar, chips_available, fixture_structure, plan_transfers, return_date,
+    chip_calendar, chips_available, schedule_expiring_chips, fixture_structure, plan_transfers, return_date,
 )
 
 
@@ -102,7 +102,8 @@ def test_fixture_structure_finds_doubles_and_blanks():
 def test_chips_available_tracks_wildcard_halves():
     hist = {"chips": [{"name": "wildcard", "event": 4}, {"name": "bboost", "event": 6}]}
     assert chips_available(hist, 8) == ["wildcard (GW20+)", "freehit", "3xc"]
-    assert chips_available(hist, 21) == ["wildcard", "freehit", "3xc"]
+    # The second half opens a fresh set of every chip.
+    assert chips_available(hist, 21) == ["wildcard", "freehit", "bboost", "3xc"]
 
 
 def test_chip_calendar_holds_chips_in_a_flat_week():
@@ -110,4 +111,24 @@ def test_chip_calendar_holds_chips_in_a_flat_week():
     plan = plan_transfers(scores, players, squad, bank=0, free_transfers=1)
     rows = chip_calendar(plan, scores, players, budget, ["bboost", "3xc", "freehit"])
     assert {r["chip"] for r in rows} == {"bboost", "3xc", "freehit"}
-    assert not any(r["use"] for r in rows)
+    # Gameweek 1 is in the first half, so these chips expire at GW19: one chip per
+    # gameweek, so the single week on the table is given to the best of them.
+    assert sum(r["use"] for r in rows) == 1
+    assert all(r["expires"] == 19 for r in rows)
+
+
+def test_second_half_chips_do_not_expire_and_stay_threshold_gated():
+    players, squad, budget, scores = setup(weeks=1)
+    scores = {21: scores[1]}
+    plan = plan_transfers(scores, players, squad, bank=0, free_transfers=1)
+    rows = chip_calendar(plan, scores, players, budget, ["bboost", "3xc", "freehit"])
+    assert not any(r["use"] for r in rows) and all(r["expires"] is None for r in rows)
+
+
+def test_first_half_chips_are_scheduled_before_gw19_expiry():
+    rows = [{"event": g, "chip": c, "gain": v, "use": False}
+            for g, (b, t, f) in {16: (14, 6, 6), 17: (14.4, 5.7, 5), 18: (13, 6, 3), 19: (13, 6.2, 1.6)}.items()
+            for c, v in (("bboost", b), ("3xc", t), ("freehit", f))]
+    best = schedule_expiring_chips(rows)
+    assert best == {"bboost": 17, "freehit": 16, "3xc": 19}
+    assert sorted((r["chip"], r["event"]) for r in rows if r["use"]) == sorted(best.items())

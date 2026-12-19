@@ -21,6 +21,7 @@ import argparse
 import datetime as _dt
 import re
 from collections import Counter
+from itertools import permutations
 
 import pulp
 
@@ -50,6 +51,10 @@ CHIP_THRESHOLDS = {"bboost": 15.0, "3xc": 10.0, "freehit": 15.0}
 CHIP_NAMES = {"wildcard": "Wildcard", "freehit": "Free Hit",
               "bboost": "Bench Boost", "3xc": "Triple Captain"}
 SECOND_HALF_START = 20  # wildcard #2 (CLAUDE.md: x2/season) opens at GW20
+# FPL's bootstrap `chips` lists every chip with a start/stop event: all of them
+# (wildcard, free hit, bench boost, triple captain) are valid GW1-19 only, and a fresh
+# set opens at GW20. An unused first-half chip is lost after the GW19 deadline.
+FIRST_HALF_LAST = SECOND_HALF_START - 1
 
 _RETURN_RE = re.compile(r"[Ee]xpected back (\d{1,2}) ([A-Z][a-z]{2})")
 
@@ -247,14 +252,14 @@ def chips_available(history: dict, next_event: int) -> list[str]:
     used = Counter()
     for chip in history.get("chips", []):
         half = 1 if chip["event"] < SECOND_HALF_START else 2
-        used[(chip["name"], half if chip["name"] == "wildcard" else 0)] += 1
+        used[(chip["name"], half)] += 1
     half = 1 if next_event < SECOND_HALF_START else 2
     out = []
     if not used[("wildcard", half)]:
         out.append("wildcard")
     if half == 1:
         out.append("wildcard (GW20+)")
-    out += [c for c in ("freehit", "bboost", "3xc") if not used[(c, 0)]]
+    out += [c for c in ("freehit", "bboost", "3xc") if not used[(c, half)]]
     return out
 
 
@@ -285,10 +290,17 @@ def chip_calendar(plan: dict, scores: dict, players: dict, budget: int,
     more, Free Hit the best unconstrained XI minus the planned one. `use` is True
     only where the gain clears CHIP_THRESHOLDS - i.e. beats what the chip would
     typically return in a double gameweek.
+
+    First-half chips expire after GW19, so while that half is running they are
+    only priced up to GW19 and, instead of a threshold, `use` marks the best
+    distinct gameweek for each (`schedule_expiring_chips`): use it or lose it.
     """
     rows = []
+    first_half = plan["weeks"][0]["event"] <= FIRST_HALF_LAST
     for wk in plan["weeks"]:
         t = wk["event"]
+        if first_half and t > FIRST_HALF_LAST:
+            continue
         week = scores[t]
         planned, _, captain = _xi_total(wk["squad"], week, players)
         gains = {}
@@ -302,8 +314,28 @@ def chip_calendar(plan: dict, scores: dict, players: dict, budget: int,
             gains["freehit"] = _xi_total(fh, week, players)[0] - planned
         for chip, g in gains.items():
             rows.append({"event": t, "chip": chip, "gain": round(g, 2),
-                         "use": g >= CHIP_THRESHOLDS[chip]})
+                         "use": (not first_half) and g >= CHIP_THRESHOLDS[chip],
+                         "expires": FIRST_HALF_LAST if first_half else None})
+    if first_half:
+        schedule_expiring_chips(rows)
     return rows
+
+
+def schedule_expiring_chips(rows: list[dict]) -> dict:
+    """Marks `use` on the best distinct gameweek for each chip that is about to
+    expire (one chip per gameweek, so this is an assignment problem). Returns
+    {chip: event}. Brute force: at most 3 chips over at most 4-5 gameweeks."""
+    gain = {(r["chip"], r["event"]): r["gain"] for r in rows}
+    chips = sorted({r["chip"] for r in rows})
+    weeks = sorted({r["event"] for r in rows})
+    best, best_total = {}, float("-inf")
+    for combo in permutations(weeks, min(len(chips), len(weeks))):
+        total = sum(gain[(c, w)] for c, w in zip(chips, combo))
+        if total > best_total:
+            best, best_total = dict(zip(chips, combo)), total
+    for r in rows:
+        r["use"] = best.get(r["chip"]) == r["event"]
+    return best
 
 
 # --- CLI ------------------------------------------------------------------
@@ -347,7 +379,8 @@ def main():
 
     available = chips_available(history, nxt)
     budget = sum(players[p]["cost"] for p in squad if p in players) + bank
-    print(f"\nChips available: {', '.join(available)}")
+    print(f"\nChips available: {', '.join(available)}"
+          + (f" (first-half chips expire after GW{FIRST_HALF_LAST})" if nxt <= FIRST_HALF_LAST else ""))
     for row in chip_calendar(plan, scores, players, budget, available):
         flag = "USE" if row["use"] else "hold"
         print(f"  GW{row['event']} {CHIP_NAMES[row['chip']]:<15} +{row['gain']:.1f}  {flag}")
@@ -359,7 +392,9 @@ def main():
     else:
         print("  No blank or double gameweeks on the schedule yet"
               + (f" ({unscheduled} fixtures still unscheduled)" if unscheduled else "")
-              + " - hold Bench Boost / Triple Captain / Free Hit for when they appear.")
+              + (" - expiring chips: play each in its USE week unless a double/blank appears first."
+                 if nxt <= FIRST_HALF_LAST else
+                 " - hold Bench Boost / Triple Captain / Free Hit for when they appear."))
 
 
 if __name__ == "__main__":
