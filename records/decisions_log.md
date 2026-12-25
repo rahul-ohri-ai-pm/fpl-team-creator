@@ -1677,3 +1677,7 @@ Chelsea cost: 1 player free, 2 costs 0.9 pts, 3 infeasible with one transfer.
 
 ### GW17 correction — 2026-12-25
 The Free Hit squad logged above was over budget: selling value is £101.2m, not the £103.5m implied by current prices. Muharemović -> Elvedi; bench order Havertz, Hume, Elvedi. Predicted unchanged (69.2). Reviewer agent score 71 before the fix, 91 after. Known gap: recommend_transfers and the planner also budget at current prices.
+
+## GW17 — user excludes B. Fernandes (2026-12-25)
+
+Free Hit re-optimised without him at the user's request: Fernandes -> Manzambi, Gabriel and Muharemović on the bench; captain Barnes, vice Haaland. Predicted 66.5 (was 69.2), cost £100.9m.

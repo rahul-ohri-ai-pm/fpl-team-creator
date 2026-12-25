@@ -632,3 +632,7 @@ One-week squad; reverts after GW17 to the GW16 squad. Bank £0.5m, 1 FT, chips l
 ## GW17 Free Hit squad, corrected (advisory, 2026-12-25)
 
 Supersedes the entry above. Cost £101.2m. XI: Verbruggen; Hill, De Cuyper, Hall; Fernandes (C), Barnes (V), Ouattara, Gómez, Neto; Haaland, Calvert-Lewin. Bench: Trafford, then Havertz, Hume, Elvedi.
+
+## GW17 Free Hit squad, without B. Fernandes (advisory, 2026-12-25)
+
+Supersedes the entries above. XI: Verbruggen; Hill, De Cuyper, Hall; Barnes (C), Ouattara, Gómez, Neto, Manzambi; Haaland (V), Calvert-Lewin. Bench: Trafford, then Havertz, Gabriel, Muharemović.
