@@ -1681,3 +1681,7 @@ The Free Hit squad logged above was over budget: selling value is £101.2m, not 
 ## GW17 — user excludes B. Fernandes (2026-12-25)
 
 Free Hit re-optimised without him at the user's request: Fernandes -> Manzambi, Gabriel and Muharemović on the bench; captain Barnes, vice Haaland. Predicted 66.5 (was 69.2), cost £100.9m.
+
+## GW17 — Free Hit rescored on GW17 fixtures only (2026-12-25)
+
+The four-game fixture average was wrong for a one-week chip (user caught it). Gabriel in for Hall, captain Haaland, vice Ouattara, still without Fernandes. Predicted 66.9, cost £99.9m. XI: Verbruggen; Gabriel, De Cuyper, Hill; Ouattara (V), Gómez, Neto, Manzambi, Barnes; Haaland (C), Calvert-Lewin. Bench: Trafford, then Havertz, Muharemović, Hume.
