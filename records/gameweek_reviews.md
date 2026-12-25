@@ -658,3 +658,7 @@ GW13: real 51 (engine) vs predicted 61.2 (error -10.2, MAE 2.52); Van Hecke 0 (4
 ## GW15 review — 2026-12-19
 
 Real 65 engine (64 official) vs predicted 55.4 (error +9.6, MAE 4.06, the model under-predicted). Jackson 2.7 → 20 (came on as an auto-sub for Van Hecke), Rogers 3.1 → 10, Hall 3.7 → 9. Captain Wirtz 3 (fifth straight sub-par armband). The recorded squad (Groß→Ouattara) was not what was played: the entry actually held Vušković, Groß and Jackson, so the prediction compares a different squad; per-player MAE is the usable part. Error signs flip week to week (-24.0, +9.6), so no retune.
+
+## GW16 review — 2026-12-25
+
+Real 104 (Bench Boost, no hit). Predicted 53.5 vs 81 on the model's XI + captain basis (error +27.5, MAE 3.16, bias +1.8); the gap to 104 is the bench. Biggest misses: Barnes (benched) 5.0 -> 18, De Cuyper 3.6 -> 14, Haaland C 5.3 -> 13. Season calibration over 15 gameweeks: -8.0 mean error (predicted 63.3 vs actual 55.3), MAE 14.6. One big positive week is no reason to retune; no weights changed.

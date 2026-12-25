@@ -1668,3 +1668,9 @@ Earlier advice to "hold all chips for a double/blank GW" was wrong: bootstrap `c
 ### Planner fix — 2026-12-19
 
 `engine/planner.py` now respects chip expiry: first-half chips (FH, BB, TC) are priced only up to GW19 and `schedule_expiring_chips` picks the best distinct gameweek for each (one chip per GW). `chips_available` also fixed to count chip use per half (a first-half Bench Boost no longer hides the second-half one). GW16 output: FH GW16 (+6.0), BB GW17 (+14.4), TC GW19 (+6.2). User chose Bench Boost for GW16; replanned remainder is FH GW17 (+5.0), TC GW19 (+6.2), 1.0 behind the schedule above.
+
+## GW17 — 2026-12-25 (advisory)
+
+Free Hit: predicted 69.2 vs 61.8 for the best one-transfer team (Tavernier -> Ouattara), +7.3, and first-half chips expire after GW19. Triple Captain pencilled for GW18. Captain Fernandes, vice Barnes. Fallback without Free Hit: Tavernier -> Ouattara, C Barnes, vice Haaland.
+League: 15th, 910 pts; 90 behind 5th, 133 behind 1st (Gaurav thakur). His GW16 side shared 11 of 15, same captain (Haaland).
+Chelsea cost: 1 player free, 2 costs 0.9 pts, 3 infeasible with one transfer.
