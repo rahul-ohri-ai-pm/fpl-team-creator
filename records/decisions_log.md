@@ -1674,3 +1674,6 @@ Earlier advice to "hold all chips for a double/blank GW" was wrong: bootstrap `c
 Free Hit: predicted 69.2 vs 61.8 for the best one-transfer team (Tavernier -> Ouattara), +7.3, and first-half chips expire after GW19. Triple Captain pencilled for GW18. Captain Fernandes, vice Barnes. Fallback without Free Hit: Tavernier -> Ouattara, C Barnes, vice Haaland.
 League: 15th, 910 pts; 90 behind 5th, 133 behind 1st (Gaurav thakur). His GW16 side shared 11 of 15, same captain (Haaland).
 Chelsea cost: 1 player free, 2 costs 0.9 pts, 3 infeasible with one transfer.
+
+### GW17 correction — 2026-12-25
+The Free Hit squad logged above was over budget: selling value is £101.2m, not the £103.5m implied by current prices. Muharemović -> Elvedi; bench order Havertz, Hume, Elvedi. Predicted unchanged (69.2). Reviewer agent score 71 before the fix, 91 after. Known gap: recommend_transfers and the planner also budget at current prices.
