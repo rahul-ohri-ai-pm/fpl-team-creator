@@ -142,15 +142,28 @@ def best_lineup(squad_ids: list[int], players: dict) -> dict:
     }
 
 
+def with_selling_prices(players: dict, selling: dict | None) -> dict:
+    """`players` with each owned player's cost replaced by what selling them pays,
+    so keeping one costs that and the budget is what FPL would really give. Buying
+    anyone else still costs the current price. `selling` is from
+    `fetch.selling_prices`; None leaves the pool unchanged."""
+    if not selling:
+        return players
+    return {pid: dict(p, cost=selling[pid]) if pid in selling else p
+            for pid, p in players.items()}
+
+
 def recommend_transfers(players: dict, current_squad: list[int], bank: int,
                          free_transfers: int, max_search: int = 2,
                          bench_weight: float = BENCH_WEIGHT,
-                         min_from_team: tuple[int, int] | None = None) -> dict:
+                         min_from_team: tuple[int, int] | None = None,
+                         selling: dict | None = None) -> dict:
     """Tries 0..max_search transfers, picks the option with the best
     hit-adjusted predicted score (a -4pt penalty per transfer beyond the
     number of free transfers available).
 
     `min_from_team` is passed through to `optimal_squad`; see there."""
+    players = with_selling_prices(players, selling)
     current_value = sum(players[pid]["cost"] for pid in current_squad if pid in players)
     budget = current_value + bank
 

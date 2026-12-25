@@ -26,7 +26,7 @@ from itertools import permutations
 import pulp
 
 from engine.optimize import (
-    BENCH_WEIGHT, CLUB_LIMIT, FORMATION_LIMITS, POSITION_QUOTAS, optimal_squad,
+    BENCH_WEIGHT, CLUB_LIMIT, FORMATION_LIMITS, POSITION_QUOTAS, optimal_squad, with_selling_prices,
 )
 from engine.score import _normalized_strengths, gameweek_ease, score_players
 
@@ -127,17 +127,19 @@ def plan_transfers(scores: dict, players: dict, current_squad: list[int], bank: 
                    free_transfers: int, max_per_week: int = 2,
                    bench_weight: float = BENCH_WEIGHT, decay: float = WEEK_DECAY,
                    pool_per_position: int = POOL_PER_POSITION,
-                   hit_margin: float = HIT_MARGIN, allow_hits: bool = True) -> dict:
+                   hit_margin: float = HIT_MARGIN, allow_hits: bool = True,
+                   selling: dict | None = None) -> dict:
     """Plan transfers across every gameweek in `scores` at once.
 
     Free transfers roll over (+1 a week, capped at MAX_FREE_TRANSFERS); each transfer
-    beyond those available costs HIT_COST. Squad value is held at current prices
-    (FPL's sell-on price isn't public, same simplification as `optimize`).
+    beyond those available costs HIT_COST. Prices are held flat over the horizon;
+    `selling` (see `fetch.selling_prices`) prices the players already owned.
 
     Returns {"weeks": [{event, in, out, hits, free_transfers, starters, bench,
     captain, predicted}], "total", "hold_total"} - `predicted` is that week's XI plus
     captain, undiscounted; `total`/`hold_total` are the undiscounted sums net of hits.
     """
+    players = with_selling_prices(players, selling)
     weeks = sorted(scores)
     pool = _pool(scores, players, current_squad, pool_per_position)
     squad0 = set(pid for pid in current_squad if pid in players)
@@ -342,7 +344,7 @@ def schedule_expiring_chips(rows: list[dict]) -> dict:
 
 def main():
     from engine.fetch import (current_event, free_transfers, get_bootstrap, get_entry_history,
-                              get_entry_picks, get_fixtures)
+                              get_fixtures, owned_squad)
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--team", type=int, required=True)
     ap.add_argument("--horizon", type=int, default=5)
@@ -353,14 +355,14 @@ def main():
     b, f = get_bootstrap(), get_fixtures()
     gw = current_event(b)
     nxt = gw + 1
-    picks = get_entry_picks(args.team, gw)
     history = get_entry_history(args.team)
-    squad = [p["element"] for p in picks["picks"]]
-    bank = picks["entry_history"]["bank"]
+    owned = owned_squad(args.team, gw, b, history)
+    squad, bank = owned["squad"], owned["bank"]
     ft = args.free_transfers if args.free_transfers is not None else free_transfers(history)
     horizon = min(args.horizon, 39 - nxt)
 
     scores, players = gameweek_scores(b, f, nxt, horizon, args.risk)
+    players = with_selling_prices(players, owned["selling"])
     plan = plan_transfers(scores, players, squad, bank, ft)
     short = {t["id"]: t["short_name"] for t in b["teams"]}
     name = lambda p: f"{players[p]['name'].split()[-1]} ({short[players[p]['team']]})"

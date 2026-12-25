@@ -53,7 +53,10 @@ tolerance, and favourite club / loyalty mode - don't hardcode any of these.
 
 5. **Score and optimize.** Using `engine.score.score_players(bootstrap, fixtures, next_event,
    risk_profile)` and `engine.optimize.recommend_transfers(players, current_squad, bank,
-   free_transfers)`, get the recommended 0-2 transfers (or "hold"). Then run
+   free_transfers,
+   selling=selling)`, where `squad`, `bank` and `selling` come from
+   `engine.fetch.owned_squad(team_id, current_gw, bootstrap, history)` - never budget at current
+   prices. Get the recommended 0-2 transfers (or "hold"). Then run
    `engine.optimize.best_lineup(...)` on the resulting squad for the starting XI, formation,
    captain, and vice-captain.
 
@@ -72,6 +75,7 @@ tolerance, and favourite club / loyalty mode - don't hardcode any of these.
    `config/settings.md`.
    ```python
    from engine.optimize import loyalty_cost
+   # players = optimize.with_selling_prices(players, selling); budget = sum(selling.values()) + bank
    report = loyalty_cost(players, budget, team_id=<favourite club's FPL team id>,
                          current_squad=squad, max_transfers_out=<transfers being recommended>)
    ```

@@ -6,6 +6,7 @@ a wrong objective visible.
 """
 import pytest
 
+from engine.fetch import selling_prices
 from engine.optimize import (
     BENCH_WEIGHT,
     POSITION_QUOTAS,
@@ -368,3 +369,27 @@ def test_transfer_search_errors_when_no_number_of_transfers_can_satisfy_the_floo
     with pytest.raises(RuntimeError):
         recommend_transfers(players, squad, bank=0, free_transfers=5,
                             min_from_team=(1, 3), max_search=2)
+
+
+def test_selling_price_keeps_half_of_a_rise_and_all_of_a_fall():
+    bootstrap = {"elements": [
+        {"id": 1, "now_cost": 63, "cost_change_start": 3},  # held since GW1, bought 60
+        {"id": 2, "now_cost": 55, "cost_change_start": 0},  # bought at 60, fell
+        {"id": 3, "now_cost": 70, "cost_change_start": 10},  # bought at 66
+    ]}
+    transfers = [
+        {"element_in": 2, "element_in_cost": 60, "event": 3, "time": "a"},
+        {"element_in": 3, "element_in_cost": 66, "event": 4, "time": "b"},
+        {"element_in": 3, "element_in_cost": 70, "event": 5, "time": "c"},  # free hit
+    ]
+    history = {"chips": [{"name": "freehit", "event": 5}]}
+    assert selling_prices([1, 2, 3], bootstrap, transfers, history) == {1: 61, 2: 55, 3: 68}
+
+
+def test_recommend_transfers_budgets_at_selling_price():
+    players = make_pool()
+    squad = optimal_squad(players, budget=800)
+    selling = {pid: players[pid]["cost"] - 1 for pid in squad}
+    rec = recommend_transfers(players, squad, bank=0, free_transfers=1, selling=selling)
+    spent = sum(selling.get(pid, players[pid]["cost"]) for pid in rec["squad"])
+    assert spent <= sum(selling.values())

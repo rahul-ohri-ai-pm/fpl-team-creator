@@ -89,6 +89,47 @@ def free_transfers(history) -> int:
     return available
 
 
+def get_entry_transfers(team_id: int):
+    r = requests.get(f"{BASE}/entry/{team_id}/transfers/", timeout=15)
+    r.raise_for_status()
+    return r.json()
+
+
+def selling_prices(squad: list[int], bootstrap: dict, transfers: list, history: dict) -> dict:
+    """What FPL pays for each owned player, in tenths of a million.
+
+    You keep half of any price rise (rounded down) and take all of any fall. The
+    purchase price is the latest transfer in; a player never transferred in has
+    been owned since the start, so it is the season's opening price (assumes the
+    entry was created before GW1). Free Hit transfers revert, so they don't count.
+    """
+    free_hits = {c["event"] for c in history.get("chips") or [] if c["name"] == "freehit"}
+    bought = {t["element_in"]: t["element_in_cost"]
+              for t in sorted(transfers, key=lambda t: t["time"])
+              if t["event"] not in free_hits}
+    elements = {p["id"]: p for p in bootstrap["elements"]}
+    out = {}
+    for pid in squad:
+        now = elements[pid]["now_cost"]
+        paid = bought.get(pid, now - elements[pid]["cost_change_start"])
+        out[pid] = paid + (now - paid) // 2 if now > paid else now
+    return out
+
+
+def owned_squad(team_id: int, event: int, bootstrap: dict, history: dict) -> dict:
+    """{"squad", "bank", "selling"} going into the gameweek after `event`."""
+    picks = get_entry_picks(team_id, event)
+    if picks.get("active_chip") == "freehit":
+        # the Free Hit squad is handed back: the real one is the week before's
+        picks = get_entry_picks(team_id, event - 1)
+    squad = [p["element"] for p in picks["picks"]]
+    return {
+        "squad": squad,
+        "bank": picks["entry_history"]["bank"],
+        "selling": selling_prices(squad, bootstrap, get_entry_transfers(team_id), history),
+    }
+
+
 def current_event(bootstrap) -> int:
     for e in bootstrap["events"]:
         if e["is_current"]:
@@ -123,12 +164,17 @@ def main():
         }
         if gw >= 1:
             picks = get_entry_picks(args.team, gw)
-            derived_ft = free_transfers(get_entry_history(args.team))
+            history = get_entry_history(args.team)
+            owned = owned_squad(args.team, gw, bootstrap, history)
+            derived_ft = free_transfers(history)
             entry_out["free_transfers"] = (
                 args.free_transfers if args.free_transfers is not None else derived_ft
             )
             entry_out["free_transfers_derived"] = derived_ft
-            entry_out["picks"] = [p["element"] for p in picks.get("picks", [])]
+            entry_out["picks"] = owned["squad"]
+            entry_out["bank"] = owned["bank"]
+            entry_out["selling_prices"] = owned["selling"]
+            entry_out["budget"] = sum(owned["selling"].values()) + owned["bank"]
             entry_out["active_chip"] = picks.get("active_chip")
         else:
             entry_out["free_transfers"] = UNLIMITED_TRANSFERS
