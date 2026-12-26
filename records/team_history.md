@@ -652,3 +652,5 @@ Supersedes the entry above. XI (3-4-3): Verbruggen; Gabriel, Muharemović, Hill;
 ## GW17 Free Hit, final advice (2026-12-26)
 
 User squad (João Pedro for Jackson). Advised XI: Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi, Dewsbury-Hall; Haaland (C), Calvert-Lewin. Bench: Kinský, then White, Konsa, João Pedro. Screenshot on 25 Dec had João Pedro captain; reviewer 74/100 as picked, 89/100 with advice. Actual final picks: check after the deadline.
+
+Note (2026-12-26 08:35Z): the entry above breaks the user's one-Brighton-defensive-player rule logged earlier today, so it does not stand. The advice is the preceding entry (Brighton and goalscorer rules).
