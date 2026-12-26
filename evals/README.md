@@ -8,6 +8,7 @@ recommendations from `records/decisions_log.md`, from GW1 to GW17. Nothing in it
 | [RUBRIC.md](RUBRIC.md) | One page: what a good recommendation must do, and the worst failures |
 | [labels.md](labels.md) | The 20 recommendations as written, with blanks for you to fill in |
 | [cases.json](cases.json) | Facts for the code checks, with quotes from the records. Has the answers, so read it last |
+| [clubs.json](clubs.json) | Each player's club, with the quote from the records that says so |
 | `run.py` | Runs the checks |
 
 ## Step 1: label the 20 cases
@@ -53,10 +54,16 @@ checks still work. It doesn't prove that there are no other mistakes.
 
 ## What this can't tell you (read after labelling)
 
-- Squads come straight from `predictions.jsonl`. Transfer counts, bank and budget were copied by hand from
-  the records, so those checks are only as good as what was logged. Before 25 December the engine budgeted
-  at current prices, not selling prices, so an older "bank" figure may be too high.
-- Club limits are checked only for the 4 cases where the records list every player's club.
+- Squads come straight from `predictions.jsonl`. Transfer counts, prices and budgets were copied by hand,
+  then tested against quotes from the records. For 10 cases the number of transfers is also counted from
+  the squad logged before.
+- Before 25 December the engine budgeted at current prices, not selling prices, so an older "bank" figure
+  may be too high. Five cases log enough prices to redo the sum. Three (GW6 deadline, GW8, GW16) only show
+  that the logged bank was not negative. Seven have no usable cost: GW3 and GW4 (Isak) because the logged
+  bank doesn't add up from the logged prices, GW6 (Groß) because two entries disagree, and both later
+  GW5 cases and both GW7 cases because nothing was logged.
+- Club limits are checked for 15 cases. GW2 logged no squad to check, and the records don't give the club of
+  several GW17 Free Hit players.
 - The original GW17 Free Hit's exact cost was never logged. Its check compares the budget it was built to
   (£103.5m) with the real one (£101.2m).
 - The chip-expiry check looks for the phrases used in these records, so new wording may need adding.

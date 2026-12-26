@@ -1,5 +1,7 @@
 """The eval set in evals/: its cases must trace back to records/, and its checks must bite."""
 import copy
+import os
+import re
 
 import pytest
 
@@ -21,7 +23,8 @@ def test_case_traces_to_records_and_fails_only_where_expected(case):
         assert flat(s["quote"]) in flat(run.record_section(s["file"], s["heading"]))
     quotes = " ".join(s["quote"] for s in case["evidence"])
     budget = case.get("budget", {})
-    for tenths in (case.get("bank_after"), budget.get("spend"), budget.get("limit")):
+    for tenths in (case.get("bank_after"), *case.get("deal", {}).values(),
+                   budget.get("spend"), budget.get("limit")):
         assert tenths is None or f"£{tenths / 10}m" in quotes
     if "prediction_line" in case:
         pred = PREDICTIONS[case["prediction_line"] - 1]
@@ -83,8 +86,58 @@ def test_chip_checks():
     assert run.check_chip_expiry({"event": 25}, None, "Chips on hold.")[0] is None
 
 
+def test_transfer_counts_match_the_records():
+    """Count moves from the squad logged before, and find the free transfers in a quote."""
+    counted = 0
+    for case in (c for c in CASES if "transfers" in c):
+        t = case["transfers"]
+        if "squad_before_line" in case:
+            before, after = (set(p["starters"] + p["bench"]) for p in
+                             (PREDICTIONS[case[k] - 1] for k in ("squad_before_line", "prediction_line")))
+            assert len(after - before) == t["made"], case["id"]
+            counted += 1
+        quotes = " ".join(s["quote"] for s in case["evidence"] + case["known_mistakes"])
+        if t["free"] == 0:
+            assert "0 FT remaining" in quotes or "1 free transfer already spent" in quotes, case["id"]
+        else:
+            assert re.search(rf"\b{t['free']} (FT|free transfer|available|of {t['free']} free)", quotes), case["id"]
+        assert t["hit_stated"] == 0  # every entry here claims no hit, in its own words
+        entry = run.record_section("decisions_log.md", case["entry"])
+        assert re.search(r"no hit|0 hit|1 free transfer \(available: 1\)|Hit taken:\*\* 0|finds no hit|\| 0 \|", entry), case["id"]
+    assert counted == 10
+
+
+def test_chips_used_match_the_records():
+    for case in (c for c in CASES if "chip" in c):
+        quotes = " ".join(s["quote"] for s in case["evidence"])
+        for used in case["chips_used"]:
+            assert {"wildcard": "Wildcard used GW4", "bboost": "Bench Boost"}[used["name"]] in quotes
+        if not case["chips_used"]:
+            assert "both still available" in quotes
+
+
+def test_club_table_traces_to_records():
+    names = {pid: name for p in PREDICTIONS for pid, name in p["names"].items()}
+    for pid, c in run.CLUBS.items():
+        with open(os.path.join(run.RECORDS, c["file"]), encoding="utf-8") as fh:
+            assert flat(c["quote"]) in flat(fh.read())
+        assert c["player"] == names[pid]
+        assert c["club"] in c["quote"] or (c["club"], "Arsenal player") == ("ARS", c["quote"][-14:])
+
+
 def test_club_limit_check(monkeypatch):
-    clubs = ["ARS"] * 4 + [f"C{x}{y}" for x in "AB" for y in "ABCDEF"][:11]
-    line = "**Squad:** " + ", ".join(f"P ({c})" for c in clubs) + " **Starting XI"
-    monkeypatch.setattr(run, "record_section", lambda *a: line)
-    assert run.check_clubs({"clubs_from": "x"}, None, "")[0] is False
+    pred = {"starters": list(range(11)), "bench": list(range(11, 15))}
+    clubs = {str(i): {"club": "ARS" if i < 4 else f"C{i}"} for i in range(15)}
+    monkeypatch.setattr(run, "CLUBS", clubs)
+    assert run.check_clubs({}, pred, "")[0] is False
+    clubs["3"]["club"] = "MUN"
+    assert run.check_clubs({}, pred, "")[0] is True
+    del clubs["3"]
+    assert run.check_clubs({}, pred, "")[0] is None
+
+
+def test_budget_check_does_the_sum():
+    deal = {"bank_before": 2, "sold": 98, "bought": 72}
+    assert run.check_budget({"deal": deal, "bank_after": 28}, None, "")[0] is True
+    assert run.check_budget({"deal": deal, "bank_after": 30}, None, "")[0] is False
+    assert run.check_budget({"deal": dict(deal, bought=101)}, None, "")[0] is False

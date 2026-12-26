@@ -22,6 +22,9 @@ RECORDS = os.path.dirname(PREDICTIONS_PATH)
 CASES_PATH = os.path.join(HERE, "cases.json")
 LABELS_PATH = os.path.join(HERE, "labels.md")
 
+with open(os.path.join(HERE, "clubs.json"), encoding="utf-8") as _fh:
+    CLUBS = json.load(_fh)  # player id -> club, each with the quote from records/ that says so
+
 
 def load_cases() -> list[dict]:
     with open(CASES_PATH, encoding="utf-8") as fh:
@@ -64,14 +67,14 @@ def check_captain(case, pred, text):
 
 
 def check_clubs(case, pred, text):
-    if "clubs_from" not in case:
-        return None, "clubs not recorded"
-    section = record_section("team_history.md", case["clubs_from"])
-    squad_line = section.split("**Squad:**")[1].split("**Starting XI")[0]
-    clubs = Counter(re.findall(r"\(([A-Z]{3})\)", squad_line))
-    if sum(clubs.values()) != 15:
-        return None, "clubs not recorded for all 15"
+    if pred is None:
+        return None, "no prediction recorded"
+    squad = pred["starters"] + pred["bench"]
+    clubs = Counter(CLUBS[str(p)]["club"] for p in squad if str(p) in CLUBS)
     club, n = clubs.most_common(1)[0]
+    unknown = len(squad) - sum(clubs.values())
+    if n <= CLUB_LIMIT and unknown:
+        return None, f"club not recorded for {unknown} players"
     return n <= CLUB_LIMIT, f"most from one club: {n} ({club})"
 
 
@@ -80,9 +83,15 @@ def check_budget(case, pred, text):
         spend, limit = case["budget"]["spend"], case["budget"]["limit"]
         what = "built to a budget of" if "note" in case["budget"] else "costs"
         return spend <= limit, f"{what} £{spend / 10}m; the real limit was £{limit / 10}m"
-    if "bank_after" in case:
-        return case["bank_after"] >= 0, f"£{case['bank_after'] / 10}m left in the bank"
-    return None, "cost not recorded"
+    left = case.get("bank_after")
+    if "deal" in case:
+        d = case["deal"]
+        left = d["bank_before"] + d["sold"] - d["bought"]
+        if case.get("bank_after", left) != left:
+            return False, f"prices leave £{left / 10}m, entry says £{case['bank_after'] / 10}m"
+    if left is None:
+        return None, "cost not recorded"
+    return left >= 0, f"£{left / 10}m left in the bank"
 
 
 def check_hit(case, pred, text):

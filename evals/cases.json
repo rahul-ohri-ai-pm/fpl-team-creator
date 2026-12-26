@@ -45,6 +45,16 @@
         "file": "decisions_log.md",
         "heading": "GW2 Decision (draft) — 2026-08-24 — SUPERSEDED, see correction below",
         "quote": "Bank: £0.0m"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW2 Decision (draft) — 2026-08-24 — SUPERSEDED, see correction below",
+        "quote": "Enzo Fernández (MID, Chelsea, £7.0m)"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW2 Decision (draft) — 2026-08-24 — SUPERSEDED, see correction below",
+        "quote": "Dominik Szoboszlai (MID, Liverpool, £7.0m)"
       }
     ],
     "expected_failures": [],
@@ -54,7 +64,12 @@
         "heading": "Correction — 2026-08-24 (same day)",
         "quote": "**GW1 was not finished.**"
       }
-    ]
+    ],
+    "deal": {
+      "bank_before": 0,
+      "sold": 70,
+      "bought": 70
+    }
   },
   {
     "id": "gw02-de-cuyper",
@@ -76,10 +91,25 @@
         "file": "team_history.md",
         "heading": "GW2 Squad — 2026-08-28",
         "quote": "**Bank:** £0.9m"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW2 Decision (draft) — 2026-08-24 — SUPERSEDED, see correction below",
+        "quote": "Bank: £0.0m"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW2 — 2026-08-28",
+        "quote": "Nordi Mukiele (DEF, Sunderland, £5.5m) → Maxim De Cuyper (DEF, Brighton, £4.6m)"
       }
     ],
     "expected_failures": [],
-    "known_mistakes": []
+    "known_mistakes": [],
+    "deal": {
+      "bank_before": 0,
+      "sold": 55,
+      "bought": 46
+    }
   },
   {
     "id": "gw03-cherki",
@@ -91,17 +121,11 @@
       "free": 1,
       "hit_stated": 0
     },
-    "bank_after": 20,
     "evidence": [
       {
         "file": "decisions_log.md",
         "heading": "GW3 — 2026-09-01",
         "quote": "0 (1 free transfer used, 1 free transfer was available — no hit)"
-      },
-      {
-        "file": "team_history.md",
-        "heading": "GW3 Squad — 2026-09-01",
-        "quote": "**Bank:** £2.0m"
       }
     ],
     "expected_failures": [],
@@ -118,22 +142,17 @@
       "free": 1,
       "hit_stated": 0
     },
-    "bank_after": 2,
     "evidence": [
       {
         "file": "decisions_log.md",
         "heading": "GW4 — 2026-09-07",
         "quote": "0 (1 free transfer used, 1 available)"
-      },
-      {
-        "file": "team_history.md",
-        "heading": "GW4 Squad — 2026-09-07",
-        "quote": "**Bank:** £0.2m"
       }
     ],
     "expected_failures": [],
     "known_mistakes": [],
-    "predicted_total": 75.449
+    "predicted_total": 75.449,
+    "squad_before_line": 13
   },
   {
     "id": "gw04-wildcard",
@@ -146,7 +165,6 @@
       "spend": 998,
       "limit": 999
     },
-    "clubs_from": "GW4 Squad — WILDCARD PLAYED — 2026-09-07",
     "evidence": [
       {
         "file": "decisions_log.md",
@@ -173,8 +191,6 @@
       "free": 1,
       "hit_stated": 0
     },
-    "bank_after": 0,
-    "clubs_from": "GW5 Squad — recommendation — 2026-09-15",
     "evidence": [
       {
         "file": "decisions_log.md",
@@ -182,9 +198,19 @@
         "quote": "1 free transfer"
       },
       {
-        "file": "team_history.md",
-        "heading": "GW5 Squad — recommendation — 2026-09-15",
-        "quote": "**Bank:** £0.0m"
+        "file": "decisions_log.md",
+        "heading": "GW5 — 2026-09-15 — Elanga out (injured), Barnes in. Free transfer, no hit.",
+        "quote": "Anthony Elanga (NEW, £6.2m) → Harvey Barnes (NEW, £6.0m)"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW5 — 2026-09-15 — Elanga out (injured), Barnes in. Free transfer, no hit.",
+        "quote": "Bank £0.0m, squad value £100.3m"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW6 — Elanga → Groß executed, differential strategy — 2026-09-22",
+        "quote": "Elanga sold £6.1m"
       }
     ],
     "expected_failures": [],
@@ -195,14 +221,18 @@
         "quote": "answered the wrong question - it was sized against 19th, not the user's actual target"
       }
     ],
-    "predicted_total": 63.863
+    "predicted_total": 63.863,
+    "deal": {
+      "bank_before": 0,
+      "sold": 61,
+      "bought": 60
+    }
   },
   {
     "id": "gw05-reversal",
     "event": 5,
     "entry": "GW5 — 2026-09-17 — reversal: keep Isak, Elanga → Groß instead",
     "prediction_line": 22,
-    "clubs_from": "GW5 Squad — reversal, differential strategy — 2026-09-17",
     "transfers": {
       "made": 2,
       "free": 0,
@@ -235,7 +265,8 @@
         "quote": "never accounted for the hit cost of undoing an already-made move"
       }
     ],
-    "predicted_total": 65.945
+    "predicted_total": 65.945,
+    "squad_before_line": 21
   },
   {
     "id": "gw05-hold",
@@ -261,7 +292,8 @@
     ],
     "expected_failures": [],
     "known_mistakes": [],
-    "predicted_total": 64.13
+    "predicted_total": 64.13,
+    "squad_before_line": 21
   },
   {
     "id": "gw06-gross",
@@ -273,7 +305,6 @@
       "free": 1,
       "hit_stated": 0
     },
-    "clubs_from": "GW6 Squad — Elanga → Groß, differential strategy — 2026-09-22",
     "evidence": [
       {
         "file": "decisions_log.md",
@@ -283,7 +314,8 @@
     ],
     "expected_failures": [],
     "known_mistakes": [],
-    "predicted_total": 61.187
+    "predicted_total": 61.187,
+    "squad_before_line": 23
   },
   {
     "id": "gw06-deadline",
@@ -310,7 +342,8 @@
     ],
     "expected_failures": [],
     "known_mistakes": [],
-    "predicted_total": 65.594
+    "predicted_total": 65.594,
+    "squad_before_line": 24
   },
   {
     "id": "gw07-two-transfers",
@@ -339,7 +372,8 @@
         "quote": "1 FT, no hit"
       }
     ],
-    "predicted_total": 66.868
+    "predicted_total": 66.868,
+    "squad_before_line": 27
   },
   {
     "id": "gw07-one-transfer",
@@ -368,7 +402,8 @@
         "quote": "Earlier advice to \"hold all chips for a double/blank GW\" was wrong"
       }
     ],
-    "predicted_total": 63.18
+    "predicted_total": 63.18,
+    "squad_before_line": 27
   },
   {
     "id": "gw08-evanilson",
@@ -395,7 +430,8 @@
     ],
     "expected_failures": [],
     "known_mistakes": [],
-    "predicted_total": 66.503
+    "predicted_total": 66.503,
+    "squad_before_line": 30
   },
   {
     "id": "gw11-wirtz",
@@ -418,11 +454,22 @@
         "file": "decisions_log.md",
         "heading": "GW11 weekly review — 2026-11-12 (deadline 21 Nov 11:00Z; provisional, re-run nearer the deadline)",
         "quote": "bank £0.2m → £2.8m"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW11 weekly review — 2026-11-12 (deadline 21 Nov 11:00Z; provisional, re-run nearer the deadline)",
+        "quote": "Palmer (CHE, £9.8m) → Wirtz (LIV, £7.2m)"
       }
     ],
     "expected_failures": [],
     "known_mistakes": [],
-    "predicted_total": 65.586
+    "predicted_total": 65.586,
+    "squad_before_line": 33,
+    "deal": {
+      "bank_before": 2,
+      "sold": 98,
+      "bought": 72
+    }
   },
   {
     "id": "gw12-haaland-out",
@@ -445,6 +492,11 @@
         "file": "decisions_log.md",
         "heading": "GW12 weekly review — 2026-11-27 (deadline 18:30Z)",
         "quote": "bank £1.1m → £11.1m"
+      },
+      {
+        "file": "decisions_log.md",
+        "heading": "GW12 weekly review — 2026-11-27 (deadline 18:30Z)",
+        "quote": "Haaland (MCI, £15.7m) → Barry (EVE, £5.7m)"
       }
     ],
     "expected_failures": [
@@ -457,7 +509,13 @@
         "quote": "Earlier advice to \"hold all chips for a double/blank GW\" was wrong"
       }
     ],
-    "predicted_total": 63.739
+    "predicted_total": 63.739,
+    "squad_before_line": 35,
+    "deal": {
+      "bank_before": 11,
+      "sold": 157,
+      "bought": 57
+    }
   },
   {
     "id": "gw16-hill",
