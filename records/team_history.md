@@ -640,3 +640,7 @@ Supersedes the entries above. XI: Verbruggen; Hill, De Cuyper, Hall; Barnes (C),
 ## GW17 Free Hit, user's squad with advised subs (2026-12-25)
 
 XI: Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi; Haaland (C), Calvert-Lewin, Jackson. Bench: Kinský, then Dewsbury-Hall, White, Konsa. Team news scan: no change. Haaland carries some rest risk; vice covers.
+
+## GW17 Free Hit, advised at the 26 Dec re-check (not confirmed as played)
+
+XI (3-5-2): Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi, Barnes; Haaland (C), Calvert-Lewin. Bench: Kinský, then João Pedro, White, Konsa. Cost £98.2m of £101.2m. After GW17 the squad reverts to the GW16 one: bank £0.5m, 1 FT.

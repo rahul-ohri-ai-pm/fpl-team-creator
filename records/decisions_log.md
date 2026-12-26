@@ -1685,3 +1685,12 @@ Free Hit re-optimised without him at the user's request: Fernandes -> Manzambi, 
 ## GW17 — Free Hit rescored on GW17 fixtures only (2026-12-25)
 
 The four-game fixture average was wrong for a one-week chip (user caught it). Gabriel in for Hall, captain Haaland, vice Ouattara, still without Fernandes. Predicted 66.9, cost £99.9m. XI: Verbruggen; Gabriel, De Cuyper, Hill; Ouattara (V), Gómez, Neto, Manzambi, Barnes; Haaland (C), Calvert-Lewin. Bench: Trafford, then Havertz, Muharemović, Hume.
+
+## GW17 re-check — 2026-12-26 08:15Z (deadline 11:00Z)
+
+- **Recommendation (advisory):** stay on the Free Hit; from the squad in the user's last screenshot (25 Dec), Dewsbury-Hall -> Barnes (market £6.7m -> £6.6m; counted at his £6.4m selling price), start Manzambi and Vušković, bench João Pedro, White and Konsa. Captain Haaland, vice Ouattara. GW17-only scores: 65.7, against 63.8 without Barnes and 53.1 for the screenshot line-up with João Pedro captain (56.2 with Ødegaard). B. Fernandes stays excluded at the user's request.
+- **João Pedro:** Sports Mole (25 Dec) predicts he starts at Coventry on Sunday, so the model's 1.2 is probably low. Re-scored with form set to his season average he is 3.9, still below everyone in the XI, so he is first sub.
+- **Injury check:** no FPL flags on the Free Hit squad, the permanent squad or Barnes. Haaland and Barnes are in the predicted line-ups read; no fresh rest report.
+- **Chips:** Free Hit is still best used now (+8.0, against +6.0 in GW18); Triple Captain still pencilled for GW18.
+- **Version:** transfers, lineup and recorded prediction use master's `score_players`; the one-week totals and chip values use the planner in open PR 2.
+- That screenshot has João Pedro where the 25 Dec entry had Jackson; the user made that change after it was logged. The team actually saved is not confirmed; the recorded prediction is this advice.
