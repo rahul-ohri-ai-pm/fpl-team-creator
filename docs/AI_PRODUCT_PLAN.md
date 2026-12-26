@@ -37,10 +37,10 @@ The LLM never invents numbers or squads. It explains and retrieves; the engine d
 ## 5. Architecture (target)
 
 - **Core:** existing `engine/` (fetch, score, optimize, evaluate), unchanged.
-- **API:** wrap in `web_api.py` (FastAPI). Endpoints: `/recommendation`, `/explain`, `/chat`, `/evals`.
+- **API:** a new FastAPI service. Endpoints: `/recommendation`, `/explain`, `/chat`, `/evals`.
 - **LLM layer:** a hosted LLM API with tool use. Tools are thin read-only wrappers over engine functions.
 - **Validators:** deterministic checks (15-man squad shape, £100.0m budget, max 3 per club, free-transfer and hit math) run on every output before display.
-- **Frontend:** existing React app (`src/`): decision card, squad table (XI/bench, captain/vice), chat panel, evals page.
+- **Frontend:** to be built: decision card, squad table (XI/bench, captain/vice), chat panel, evals page.
 - **Storage:** append-only `records/` stays the source of truth; add a small run log (tokens, latency, cost, validator pass/fail).
 - **Hosting:** free-tier backend and static frontend; scheduled weekly job.
 
