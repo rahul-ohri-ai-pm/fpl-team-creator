@@ -648,3 +648,7 @@ XI (3-5-2): Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaa
 ## GW17 Free Hit, advised after the user's Brighton and goalscorer rules (not confirmed as played)
 
 Supersedes the entry above. XI (3-4-3): Verbruggen; Gabriel, Muharemović, Hill; Ouattara (V), Barnes, Gómez, Gibbs-White; Haaland (C), Calvert-Lewin, Havertz. Bench: Kinský, then Manzambi, Hume, White.
+
+## GW17 Free Hit, final advice (2026-12-26)
+
+User squad (João Pedro for Jackson). Advised XI: Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi, Dewsbury-Hall; Haaland (C), Calvert-Lewin. Bench: Kinský, then White, Konsa, João Pedro. Screenshot on 25 Dec had João Pedro captain; reviewer 74/100 as picked, 89/100 with advice. Actual final picks: check after the deadline.
