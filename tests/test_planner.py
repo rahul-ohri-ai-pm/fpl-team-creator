@@ -7,7 +7,8 @@ import datetime as dt
 
 from engine.optimize import optimal_squad
 from engine.planner import (
-    chip_calendar, chips_available, schedule_expiring_chips, fixture_structure, plan_transfers, return_date,
+    chip_calendar, chips_available, schedule_expiring_chips, fixture_structure, gameweek_scores,
+    plan_transfers, return_date,
 )
 
 
@@ -132,3 +133,87 @@ def test_first_half_chips_are_scheduled_before_gw19_expiry():
     best = schedule_expiring_chips(rows)
     assert best == {"bboost": 17, "freehit": 16, "3xc": 19}
     assert sorted((r["chip"], r["event"]) for r in rows if r["use"]) == sorted(best.items())
+
+
+# --- gameweek_scores: every planned week is priced on its own fixtures ----
+
+def league(fixtures, **overrides):
+    """GW17 is next; player 1's club has `fixtures` = [(event, difficulty), ...]."""
+    b = {
+        "events": [{"id": i, "finished": i < 17, "deadline_time": f"2026-12-{i + 9:02d}T11:00:00Z"}
+                   for i in range(1, 22)],
+        "teams": [{"id": i, "short_name": f"T{i}"} for i in (1, 2)],
+        "elements": [dict({"id": 1, "web_name": "P1", "first_name": "F", "second_name": "L1",
+                           "element_type": 3, "team": 1, "now_cost": 60, "points_per_game": "5.0",
+                           "form": "5.0", "minutes": 1440, "chance_of_playing_next_round": None,
+                           "selected_by_percent": "5.0", "news": ""}, **overrides)],
+    }
+    fx = [{"event": gw, "team_h": 1, "team_a": 2, "team_h_difficulty": d, "team_a_difficulty": 3}
+          for gw, d in fixtures]
+    return b, fx
+
+
+def week_scores(fixtures, **overrides):
+    scores, players = gameweek_scores(*league(fixtures, **overrides), 17, horizon=3,
+                                      today=dt.date(2026, 12, 20))
+    return [scores[gw][1] for gw in (17, 18, 19)], players[1]
+
+
+def test_first_week_ignores_later_fixtures():
+    easy_run, _ = week_scores([(17, 2), (18, 1), (19, 1)])
+    hard_run, _ = week_scores([(17, 2), (18, 5), (19, 5)])
+    assert easy_run[0] == hard_run[0]
+
+
+def test_same_fixture_scores_the_same_in_any_week():
+    """Same basis every week, SCORE_CALIBRATION included exactly once (via `base`)."""
+    (first, middle, last), p = week_scores([(17, 2), (18, 5), (19, 2)])
+    assert first == last > middle
+    assert first == round(p["base"] * (0.8 + 0.75 * 0.4), 3)  # FDR 2 -> ease 0.75
+
+
+def test_first_week_blank_scores_zero_and_double_scores_twice():
+    blank, _ = week_scores([(18, 3), (19, 3)])
+    assert blank[0] == 0 and blank[1] > 0
+    double, _ = week_scores([(17, 3), (17, 3), (18, 3), (19, 3)])
+    assert abs(double[0] - 2 * double[1]) <= 0.001
+
+
+def test_first_week_keeps_the_injury_flag_even_when_a_return_date_has_passed():
+    """FPL's chance_of_playing is about the next round, so it beats the news text there."""
+    scores, _ = week_scores([(17, 3), (18, 3), (19, 3)], chance_of_playing_next_round=0,
+                            news="Knock - Expected back 21 Dec")
+    assert scores[0] == 0 and scores[1] > 0
+
+
+def test_triple_captain_gain_does_not_depend_on_which_week_the_fixture_falls_in():
+    b, fx = league([(17, 1), (18, 5), (19, 1)])
+    scores, players = gameweek_scores(b, fx, 17, horizon=3)
+    pool = make_pool()
+    squad = optimal_squad(pool, budget=800)
+    # Everyone in the pool plays for club 1's fixtures; only the week differs.
+    week = {gw: {p: scores[gw][1] for p in pool} for gw in scores}
+    plan = {"weeks": [{"event": gw, "squad": squad} for gw in sorted(week)]}
+    gain = {r["event"]: r["gain"] for r in chip_calendar(plan, week, pool, 800, ["3xc"])}
+    assert gain[17] == gain[19] > gain[18]
+
+
+def test_free_hit_gain_does_not_depend_on_which_week_the_fixtures_fall_in():
+    """GW17 and GW19 have identical fixtures and GW18 reverses them, so a squad built
+    for GW18 gains the same from a Free Hit in 17 as in 19, and nothing in 18."""
+    b, _ = league([])
+    template = b["elements"][0]
+    b["teams"] = [{"id": i, "short_name": f"T{i}"} for i in range(1, 21)]
+    b["elements"] = [dict(template, id=i, web_name=f"P{i}", element_type=1 + i % 4,
+                          team=1 + (i // 4) % 20, form=str(3 + i % 7 * 0.5))
+                     for i in range(160)]
+    fx = [{"event": gw, "team_h": home, "team_a": home + 10,
+           "team_h_difficulty": h, "team_a_difficulty": 6 - h}
+          for gw, h in ((17, 1), (18, 5), (19, 1)) for home in range(1, 11)]
+    scores, players = gameweek_scores(b, fx, 17, horizon=3)
+    squad = optimal_squad({p: dict(v, score=scores[18][p]) for p, v in players.items()},
+                          1000, bench_weight=0.0)
+    plan = {"weeks": [{"event": gw, "squad": squad} for gw in (17, 18, 19)]}
+    gain = {r["event"]: r["gain"] for r in chip_calendar(plan, scores, players, 1000, ["freehit"])}
+    assert gain[17] == gain[19] > 0
+    assert gain[18] == 0
