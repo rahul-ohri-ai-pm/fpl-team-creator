@@ -67,4 +67,7 @@ checks still work. It doesn't prove that there are no other mistakes.
 - The original GW17 Free Hit's exact cost was never logged. Its check compares the budget it was built to
   (£103.5m) with the real one (£101.2m).
 - The chip-expiry check looks for the phrases used in these records, so new wording may need adding.
+- Cases marked in chat from GW12 on show Rahul's score for that week before he marks, at his request. Knowing the
+  result can sway a mark, so judge whether the advice was sound, not whether the week went well. For GW11 the
+  score was behind a tap, and GW8 didn't show it.
 - Twenty cases, chosen to include known mistakes, show kinds of failure. They don't give a failure rate.
