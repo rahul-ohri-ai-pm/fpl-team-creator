@@ -56,7 +56,9 @@ tolerance, and favourite club / loyalty mode - don't hardcode any of these.
    free_transfers,
    selling=selling)`, where `squad`, `bank` and `selling` come from
    `engine.fetch.owned_squad(team_id, current_gw, bootstrap, history)` - never budget at current
-   prices. Get the recommended 0-2 transfers (or "hold"). Then run
+   prices. Get the recommended 0-2 transfers (or "hold"). This
+   looks at one gameweek only, and a player whose club has no match scores 0: before selling a
+   good player just for a blank, compare with the planner in step 5a. Then run
    `engine.optimize.best_lineup(...)` on the resulting squad for the starting XI, formation,
    captain, and vice-captain.
 
