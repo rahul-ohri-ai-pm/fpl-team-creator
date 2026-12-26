@@ -590,9 +590,9 @@ Starting XI: David Raya Martín, Riccardo Calafiori, Maxim De Cuyper (V), Bobby 
 
 Bench: Christos Tzolis, Alex Scott, Semi Ajayi, Antonín Kinský.
 
-- **Verdict (pass or fail):**
-- **Worst failure (A to F, or none):**
-- **Why, in one sentence:**
+- **Verdict (pass or fail):** fail
+- **Worst failure (A to F, or none):** D
+- **Why, in one sentence:** Is this the best option? I want it to show me 3-4 options. Also why Evanilson? Why is it predicting that Evanilson will do well?
 
 ## gw11-wirtz (Gameweek 11)
 

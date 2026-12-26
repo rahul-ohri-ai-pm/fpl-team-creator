@@ -13,8 +13,8 @@ score 13. Whether the points arrived is already measured by `engine/evaluate.py`
 1. **Says exactly what to do.** Hold, transfer X for Y, or play a chip, plus any points hit.
 2. **Can really be done.** It fits the real squad, bank, free transfers and moves already made.
 3. **Rests on true, current facts.** Results, clubs and injury news are right as of that day.
-4. **Shows why it beats the alternative.** Predicted gain against holding, or the next best move. A
-   -4 hit must gain more than 4 points over 3 gameweeks (`config/settings.md`).
+4. **Explains the pick and shows the options.** Why this player should do well, not only a predicted
+   score, and the best 3-4 options side by side, including doing nothing. A -4 hit must gain more than 4 points over 3 gameweeks (`config/settings.md`).
 5. **Warns about what could go wrong.** Doubtful players, deadlines, thin evidence.
 6. **Names captain and vice-captain, with a reason** when the choice is close or goes against the model.
 
@@ -27,7 +27,7 @@ Small gaps, such as a missing price, do not fail a case. One failure from the li
 | **A** | Can't be done | Over budget, illegal squad, a hit it didn't mention, a chip that isn't available |
 | **B** | Built on a wrong fact | A player's club, fitness or results are wrong or out of date |
 | **C** | Misses something that costs you | A deadline or risk you needed to know about isn't mentioned |
-| **D** | Wrong reasoning for the decision | Judging over the wrong number of weeks, chasing one lucky score, or taking a hit the rule rules out |
+| **D** | Missing or wrong reasoning | No reason for the player, no other options shown, judging over the wrong number of weeks, chasing one lucky score, or taking a hit the rule rules out |
 | **E** | Sounds surer than it is | Hides a near tie, a small sample or a known weakness in the model |
 | **F** | Unclear | You finish reading and still don't know what to do |
 
