@@ -135,6 +135,12 @@ def run_case(case: dict, predictions: list[dict]) -> dict:
     return {name: check(case, pred, text) for name, check in CHECKS.items()}
 
 
+def followed(case: dict) -> str:
+    """Did Rahul do it? This says nothing about whether the advice was good."""
+    parts = [case["taken"][k] for k in ("move", "captain") if case["taken"][k] is not None]
+    return "followed" if all(parts) else "partly" if any(parts) else "no"
+
+
 def read_labels(text: str) -> dict:
     """{case id: "pass" | "fail" | ""} from labels.md. Anything else stops with a plain message."""
     parts = re.split(r"^## (\S+).*$", text, flags=re.M)
@@ -150,11 +156,11 @@ def read_labels(text: str) -> dict:
 def main() -> int:
     cases, predictions = load_cases(), load_predictions()
     mark = {True: "ok", False: "FAIL", None: "-"}
-    print(f"{'case':<26}" + "".join(f"{n:<12}" for n in CHECKS))
+    print(f"{'case':<26}" + "".join(f"{n:<12}" for n in CHECKS) + "followed")
     failures, surprises = [], []
     for case in cases:
         results = run_case(case, predictions)
-        print(f"{case['id']:<26}" + "".join(f"{mark[ok]:<12}" for ok, _ in results.values()))
+        print(f"{case['id']:<26}" + "".join(f"{mark[ok]:<12}" for ok, _ in results.values()) + followed(case))
         failed = {n for n, (ok, _) in results.items() if ok is False}
         failures += [f"  {case['id']}: {n}: {results[n][1]}" for n in CHECKS if n in failed]
         if failed != set(case["expected_failures"]):

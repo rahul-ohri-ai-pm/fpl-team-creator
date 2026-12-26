@@ -594,6 +594,41 @@ Bench: Christos Tzolis, Alex Scott, Semi Ajayi, Antonín Kinský.
 - **Worst failure (A to F, or none):** D
 - **Why, in one sentence:** Is this the best option? I want it to show me 3-4 options. Also why Evanilson? Why is it predicting that Evanilson will do well?
 
+## gw09-jackson (Gameweek 9)
+
+Written 2026-10-28. Deadline: 31 Oct 11:00 UTC.
+
+> - **Recommendation (advisory):** João Pedro (0%, thigh, no return date) → N.Jackson (AVL, £6.8m), 1 FT, no hit. GW9 predicted 60.1 (hold 56.2). Haaland C, Jackson V.
+> - Planner (5 GW): hits buy +11.2 over GW9–13, but over 3 GWs only +3.6, under the 4-pt hit rule, so no hit. Its no-hit GW9 move matches.
+> - Loyalty: CHE drops to 2 (Palmer, Rogers); keeping João Pedro as the 3rd would cost 0.6 predicted points.
+> - League: 20th, 438. 5th (547) is 109 ahead, leader (560) 122. GW8 vs leader: 41–45, both Haaland C. Leader's differentials: Gvardiol, Cherki, Calvert-Lewin, Schade, Konsa.
+> - Dead weight now three players (João Pedro, Tzolis to 1 Nov, Scott to 8 Nov); Calafiori and Thomas 75%.
+
+Starting XI: David Raya Martín, Riccardo Calafiori, Nicolas Jackson (V), Francisco Evanilson de Lima Barbosa, Maxim De Cuyper, Pascal Groß, Morgan Rogers, Cole Palmer, Semi Ajayi, Erling Haaland (C), Lewis Hall.
+
+Bench: Christos Tzolis, Alex Scott, Bobby Thomas, Antonín Kinský.
+
+- **Verdict (pass or fail):**
+- **Worst failure (A to F, or none):**
+- **Why, in one sentence:**
+
+## gw10-van-hecke (Gameweek 10)
+
+Written 2026-11-06. Deadline: 6 Nov 18:30 UTC.
+
+> - **Recommendation (advisory):** Thomas (COV, 50%, calf) → Van Hecke (TOT, £5.0m), 1 FT, no hit; bank £1.2m → £0.2m. GW10 predicted 66.1 (hold 62.9). Haaland C, Evanilson V. Optimizer and 5-GW planner agree on the move.
+> - Planner: later weeks Scott → Ayari (GW11), Tzolis → Neto (GW12), a double move at GW14; all no-hit. Chips on hold, no blank/double GWs scheduled.
+> - Loyalty: CHE 2/3 (Palmer, Rogers); floors of 1 and 2 cost 0, a 3rd costs 0.1.
+> - League: 19th, 504; 95 behind 5th (599), 123 behind leader (627). GW9 vs leader: 66–67, both Haaland C; 4 common players. Leader also owns Van Hecke, plus Tavernier, Mbeumo, Kelleher, Porro. Gap is accumulated (GW8 41 and earlier), not this week.
+
+Starting XI: David Raya Martín, Riccardo Calafiori, Nicolas Jackson, Francisco Evanilson de Lima Barbosa (V), Maxim De Cuyper, Pascal Groß, Morgan Rogers, Cole Palmer, Erling Haaland (C), Lewis Hall, Jan Paul van Hecke.
+
+Bench: Christos Tzolis, Alex Scott, Semi Ajayi, Antonín Kinský.
+
+- **Verdict (pass or fail):**
+- **Worst failure (A to F, or none):**
+- **Why, in one sentence:**
+
 ## gw11-wirtz (Gameweek 11)
 
 Written 2026-11-12. Deadline: 21 Nov 11:00 UTC; marked provisional, to be re-run nearer the deadline.
@@ -612,6 +647,23 @@ Bench: Antonín Kinský, Christos Tzolis, Semi Ajayi, Alex Scott.
 - **Worst failure (A to F, or none):** D
 - **Why, in one sentence:** Again only 1 option Palmer sell and buy Wirtz , the other alternative sell and buy is a completely different option so fail
 
+## gw11-konsa (Gameweek 11)
+
+Written 2026-11-21. Deadline: 21 Nov 11:00 UTC.
+
+> - **Recommendation (advisory):** Calafiori (ARS) → Ngoyo (ARS, £4.9m), 1 FT, no hit. Optimizer net 61.69 vs hold 59.03. Planner's no-hit first move agrees. Supersedes the provisional Palmer → Wirtz call from 2026-11-12: with fresh scores Wirtz is not the best use of the FT this week (planner now schedules Tzolis → Wirtz in GW12). Jackson C, Ngoyo V. No injury flags in the squad.
+> - Planner's hit option (Calafiori → Magalhães plus Haaland → Barry) buys +7.1 over 5 GW, under the hit rule, so no hit. Chips on hold, no blank/double GWs; Bench Boost flagged for GW14/15 only.
+> - Loyalty: CHE 2/3 (Palmer, Rogers); floors of 1 and 2 cost 0, a 3rd costs 2.5.
+> - League: 19th, 568; 90 behind 5th (658), 119 behind leader (687). GW10 vs leader 64–64, both Haaland C (2 pts each), 6 common players. Leader's differentials: Tavernier, Dewsbury-Hall, Calvert-Lewin, Isak, Konsa. Gap is accumulated, not this week.
+
+Starting XI: David Raya Martín, Ezri Konsa Ngoyo (V), Nicolas Jackson (C), Francisco Evanilson de Lima Barbosa, Maxim De Cuyper, Pascal Groß, Morgan Rogers, Cole Palmer, Erling Haaland, Lewis Hall, Jan Paul van Hecke.
+
+Bench: Christos Tzolis, Alex Scott, Semi Ajayi, Antonín Kinský.
+
+- **Verdict (pass or fail):**
+- **Worst failure (A to F, or none):**
+- **Why, in one sentence:**
+
 ## gw12-haaland-out (Gameweek 12)
 
 Written 2026-11-27. Deadline: 27 Nov 18:30 UTC.
@@ -629,7 +681,7 @@ Bench: David Raya Martín, Lewis Hall, Christos Tzolis, Alex Scott.
 
 - **Verdict (pass or fail):**
 - **Worst failure (A to F, or none):**
-- **Why, in one sentence:**
+- **Why, in one sentence:** McBurnie would have been a buy but again, its very hard to get convinced, I don't think I would sold
 
 ## gw16-hill (Gameweek 16)
 
@@ -686,6 +738,25 @@ Written 2026-12-25.
 Starting XI: Bart Verbruggen, Gabriel dos Santos Magalhães, James Hill, Maxim De Cuyper, Johan Manzambi, Dango Ouattara (V), Diego Gómez Amarilla, Pedro Lomba Neto, Harvey Barnes, Dominic Calvert-Lewin, Erling Haaland (C).
 
 Bench: Kai Havertz, Tarik Muharemović, James Trafford, Trai Hume.
+
+- **Verdict (pass or fail):**
+- **Worst failure (A to F, or none):**
+- **Why, in one sentence:**
+
+## gw17-recheck (Gameweek 17)
+
+Written 2026-12-26. Deadline: 26 Dec 11:00 UTC.
+
+> - **Recommendation (advisory):** stay on the Free Hit; from the squad in the user's last screenshot (25 Dec), Dewsbury-Hall -> Barnes (market £6.7m -> £6.6m; counted at his £6.4m selling price), start Manzambi and Vušković, bench João Pedro, White and Konsa. Captain Haaland, vice Ouattara. GW17-only scores: 65.7, against 63.8 without Barnes and 53.1 for the screenshot line-up with João Pedro captain (56.2 with Ødegaard). B. Fernandes stays excluded at the user's request.
+> - **João Pedro:** Sports Mole (25 Dec) predicts he starts at Coventry on Sunday, so the model's 1.2 is probably low. Re-scored with form set to his season average he is 3.9, still below everyone in the XI, so he is first sub.
+> - **Injury check:** no FPL flags on the Free Hit squad, the permanent squad or Barnes. Haaland and Barnes are in the predicted line-ups read; no fresh rest report.
+> - **Chips:** Free Hit is still best used now (+8.0, against +6.0 in GW18); Triple Captain still pencilled for GW18.
+> - **Version:** transfers, lineup and recorded prediction use master's `score_players`; the one-week totals and chip values use the planner in open PR 2.
+> - That screenshot has João Pedro where the 25 Dec entry had Jackson; the user made that change after it was logged. The team actually saved is not confirmed; the recorded prediction is this advice.
+
+Starting XI: Bart Verbruggen, Maxim De Cuyper, Luka Vušković, James Hill, Dango Ouattara (V), Pedro Lomba Neto, Martin Ødegaard, Johan Manzambi, Harvey Barnes, Erling Haaland (C), Dominic Calvert-Lewin.
+
+Bench: Antonín Kinský, João Pedro Junqueira de Jesus, Benjamin White, Ezri Konsa Ngoyo.
 
 - **Verdict (pass or fail):**
 - **Worst failure (A to F, or none):**

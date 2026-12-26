@@ -39,7 +39,7 @@ A Fantasy Premier League transfer advisor that measures itself. A deterministic 
 | [docs/PRODUCT_LOG.md](docs/PRODUCT_LOG.md) | **Start here.** The problem being solved, the approach and why, the MCP servers and where the human/agent boundary sits, how the evals work, and a dated decision log of every change with its reasoning and what it cost. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Data flow, module responsibilities, the network and MCP boundaries, configuration, and the testing approach. |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | How predictions are recorded and measured, how to read the error metrics, and the rule for what is allowed to change a scoring weight. |
-| [evals/README.md](evals/README.md) | Judging the written recommendation itself: 20 real past cases, a one-page rubric, automatic legality checks, and a sheet for human pass/fail labels. |
+| [evals/README.md](evals/README.md) | Judging the written recommendation itself: 24 real past cases, a one-page rubric, automatic legality checks, and a sheet for human pass/fail labels. |
 
 ## Repo map
 
@@ -52,7 +52,7 @@ engine/score.py               predicted-points heuristic
 engine/optimize.py            MILP squad/transfer optimizer
 engine/planner.py             multi-gameweek transfer plan (FT rollover, hits) + chip calendar
 engine/evaluate.py            records predictions, measures them against real FPL points
-evals/                       20 past recommendations, a quality rubric, and code checks
+evals/                       24 past recommendations, a quality rubric, and code checks
 records/team_history.md       squad snapshots over time
 records/decisions_log.md      every transfer decision + reasoning
 records/gameweek_reviews.md   how past decisions actually performed

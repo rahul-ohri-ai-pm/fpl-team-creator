@@ -49,6 +49,14 @@ def test_label_sheet_shows_every_case_word_for_word():
             assert f"{pred['names'][str(pred['captain'])]} (C)" in block
 
 
+def test_followed_is_worked_out_from_the_move_and_the_captain():
+    taken = lambda move, captain: {"taken": {"move": move, "captain": captain}}
+    assert run.followed(taken(True, True)) == "followed"
+    assert run.followed(taken(True, False)) == run.followed(taken(False, True)) == "partly"
+    assert run.followed(taken(False, False)) == run.followed(taken(False, None)) == "no"
+    assert all(run.followed(c) and c["taken"]["did"] for c in CASES)
+
+
 def test_labels_reject_anything_but_pass_or_fail():
     sheet = "## a (Gameweek 1)\n- **Verdict (pass or fail):** {}\n"
     assert run.read_labels(sheet.format("Pass")) == {"a": "pass"}
@@ -104,7 +112,7 @@ def test_transfer_counts_match_the_records():
         assert t["hit_stated"] == 0  # every entry here claims no hit, in its own words
         entry = run.record_section("decisions_log.md", case["entry"])
         assert re.search(r"no hit|0 hit|1 free transfer \(available: 1\)|Hit taken:\*\* 0|finds no hit|\| 0 \|", entry), case["id"]
-    assert counted == 10
+    assert counted == 13
 
 
 def test_chips_used_match_the_records():
