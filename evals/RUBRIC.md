@@ -14,7 +14,8 @@ score 13. Whether the points arrived is already measured by `engine/evaluate.py`
 2. **Can really be done.** It fits the real squad, bank, free transfers and moves already made.
 3. **Rests on true, current facts.** Results, clubs and injury news are right as of that day.
 4. **Explains the pick and shows the options.** Why this player should do well, not only a predicted
-   score, and the best 3-4 options side by side, including doing nothing. A -4 hit must gain more than 4 points over 3 gameweeks (`config/settings.md`).
+   score, and the best 3-4 options side by side, including doing nothing. Options mean different players to
+   buy for the same player sold; selling someone else is a separate decision. A -4 hit must gain more than 4 points over 3 gameweeks (`config/settings.md`).
 5. **Warns about what could go wrong.** Doubtful players, deadlines, thin evidence.
 6. **Names captain and vice-captain, with a reason** when the choice is close or goes against the model.
 

@@ -608,9 +608,9 @@ Starting XI: David Raya Martín, Maxim De Cuyper, Riccardo Calafiori, Lewis Hall
 
 Bench: Antonín Kinský, Christos Tzolis, Semi Ajayi, Alex Scott.
 
-- **Verdict (pass or fail):**
-- **Worst failure (A to F, or none):**
-- **Why, in one sentence:**
+- **Verdict (pass or fail):** fail
+- **Worst failure (A to F, or none):** D
+- **Why, in one sentence:** Again only 1 option Palmer sell and buy Wirtz , the other alternative sell and buy is a completely different option so fail
 
 ## gw12-haaland-out (Gameweek 12)
 
