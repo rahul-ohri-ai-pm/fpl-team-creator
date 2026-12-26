@@ -70,6 +70,11 @@ tolerance, and favourite club / loyalty mode - don't hardcode any of these.
    from `recommend_transfers`, prefer the planner's when it is the no-hit move, and say why in
    the summary. A planned hit has to clear the "Hits buy" line by more than config's hit rule.
    Its later-week scores are planning estimates - never record them.
+   One-week chips use that week's fixtures only: `scores, _ = gameweek_scores(...)` from
+   `engine.planner`. Free Hit: pick squad, XI and captain on a copy at selling prices,
+   `priced = with_selling_prices(players, selling)` then
+   `one_week = {p: dict(priced[p], score=scores[gw][p]) for p in priced}`. Triple Captain: choose
+   only the captain by `scores[gw]`. Step 9 still records from step 5's `players`.
 
 6. **Price the favourite-club preference.** Read the favourite club and club loyalty mode from
    `config/settings.md`.
