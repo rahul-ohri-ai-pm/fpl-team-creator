@@ -644,3 +644,7 @@ XI: Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manz
 ## GW17 Free Hit, advised at the 26 Dec re-check (not confirmed as played)
 
 XI (3-5-2): Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi, Barnes; Haaland (C), Calvert-Lewin. Bench: Kinský, then João Pedro, White, Konsa. Cost £98.2m of £101.2m. After GW17 the squad reverts to the GW16 one: bank £0.5m, 1 FT.
+
+## GW17 Free Hit, advised after the user's Brighton and goalscorer rules (not confirmed as played)
+
+Supersedes the entry above. XI (3-4-3): Verbruggen; Gabriel, Muharemović, Hill; Ouattara (V), Barnes, Gómez, Gibbs-White; Haaland (C), Calvert-Lewin, Havertz. Bench: Kinský, then Manzambi, Hume, White.

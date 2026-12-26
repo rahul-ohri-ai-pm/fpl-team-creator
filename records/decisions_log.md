@@ -1694,3 +1694,10 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **Chips:** Free Hit is still best used now (+8.0, against +6.0 in GW18); Triple Captain still pencilled for GW18.
 - **Version:** transfers, lineup and recorded prediction use master's `score_players`; the one-week totals and chip values use the planner in open PR 2.
 - That screenshot has João Pedro where the 25 Dec entry had Jackson; the user made that change after it was logged. The team actually saved is not confirmed; the recorded prediction is this advice.
+
+### GW17 — user limits Brighton defence and wants likely scorers (2026-12-26, advisory)
+
+- User's rules: no full Brighton defence (goalkeeper plus defenders capped at one), and favour the likeliest goalscorers. B. Fernandes stays excluded from before.
+- From the screenshot squad: out De Cuyper, Vušković, Konsa, Neto, Ødegaard, Dewsbury-Hall, João Pedro; in Gabriel, Muharemović, Hume, Barnes, Gómez, Gibbs-White, Havertz. Captain Haaland, vice Ouattara. GW17-only score 65.2 against 65.7 for the earlier advice; supersedes it.
+- Scoring chances are a one-off estimate (xG per 90 over the season and last six games, recent minutes, opponent xG conceded, home/away), not part of `score`: Haaland 55%, Calvert-Lewin 53%, Gibbs-White 35%, Barnes 32%. Expected number of XI attackers who score: 2.5 against 2.1 before.
+- Newcastle v Man City, last five: City won four. Barnes scored three goals across them, Haaland none (he did not play in the March cup tie). Not used in the score.
