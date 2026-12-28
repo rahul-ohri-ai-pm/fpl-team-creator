@@ -1721,3 +1721,8 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **Why:** Maresca on 28 Dec: "We need to think about resting players for sure"; he did not name Haaland, but on 23 Dec said he needs a rest. The Standard says Haaland was not seen in Sunday's recovery-session footage (weak evidence, no injury reported). City have three days' rest before Everton and five before Spurs. The model has 6.9 in both weeks, so the rest risk tips it. Waiting also shows whether he was rested before the chip has to be used. Cost: a stronger opponent and injury risk.
 - **Other news:** no bans or FPL flags. Wirtz was ill before GW17. De Cuyper and Groß are on four yellows, one from a GW19 ban. Evanilson was left out in GW17 for disciplinary reasons.
 - **Process gap:** the first reviewer was not asked to check team news. Future reviews should include it. Scores with news included: 76/100 for the first advice, 91/100 for this one.
+
+### GW18: transfer made — 2026-12-28
+
+- The user has made Tavernier -> Manzambi (0 FT left). Line-up, captain and chip are still open until the deadline.
+- **User's rule for future advice:** always give the immediate fixture more weight. They would have picked O. Dango (Coventry away). On GW18 alone the model had the two level (+0.67 against Manzambi's +0.72).
