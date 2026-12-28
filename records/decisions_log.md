@@ -1726,3 +1726,7 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 
 - The user has made Tavernier -> Manzambi (0 FT left). Line-up, captain and chip are still open until the deadline.
 - **User's rule for future advice:** always give the immediate fixture more weight. They would have picked O. Dango (Coventry away). On GW18 alone the model had the two level (+0.67 against Manzambi's +0.72).
+
+### GW18: user plays Triple Captain — 2026-12-28
+
+- The user has decided to play Triple Captain on Haaland in GW18, over the advice to hold it for GW19. It will be cancelled only on strong news that he is benched or out. Their reason: they expect chips to reset at GW19. FPL's data has the first set usable through GW19 and the new set from GW20; this was explained to them.
