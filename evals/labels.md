@@ -679,7 +679,7 @@ Starting XI: Antonín Kinský, Maxim De Cuyper, Ezri Konsa Ngoyo, Jan Paul van H
 
 Bench: David Raya Martín, Lewis Hall, Christos Tzolis, Alex Scott.
 
-- **Verdict (pass or fail):**
+- **Verdict (pass or fail):** fail
 - **Worst failure (A to F, or none):**
 - **Why, in one sentence:** McBurnie would have been a buy but again, its very hard to get convinced, I don't think I would sold
 
