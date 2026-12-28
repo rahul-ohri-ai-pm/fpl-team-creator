@@ -664,3 +664,5 @@ Supersedes the GW17 entries above. XI (3-4-3): Verbruggen; Gabriel, De Cuyper, W
 Back to the GW16 squad after the Free Hit, with Tavernier -> Manzambi. Bank £0.9m, 0 FT left after the move. Chips left: Triple Captain (advised now, expires after GW19); a new set opens in GW20.
 
 XI (4-4-2): Raya; De Cuyper, Vušković, Hall, Hill; Barnes (V), Manzambi, Rogers, Groß; Haaland (C, Triple Captain), Jackson. Bench: Kinský, then Wirtz, Ajayi, Evanilson.
+
+Update 2026-12-28: Triple Captain is no longer advised for GW18. It is held for GW19; Haaland keeps the normal armband.

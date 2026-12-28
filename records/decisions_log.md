@@ -1714,3 +1714,10 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **League:** 13th, 984 points; 85 behind 5th, 146 behind 1st (Sinclairs11, who also captained Haaland in GW16 and GW17). No injury flags on the 15.
 - **Brighton rule, clarified:** on 26 Dec the user objected to a full Brighton defence (three players then). The cap of one logged that day was our reading; they played two in GW17. GW18 starts two, with Wirtz for Vušković offered at a 0.2 cost.
 - **Review:** separate reviewer agent, 82/100 on the first draft, 95/100 after changes.
+
+### GW18 update after a separate team-news review — 2026-12-28 (advisory)
+
+- **Changed:** hold Triple Captain until GW19 (its last week). Transfer, XI, captain (Haaland, normal armband) and vice (Barnes) unchanged; GW18-only total 61.0. Supersedes the chip line above.
+- **Why:** Maresca on 28 Dec: "We need to think about resting players for sure"; he did not name Haaland, but on 23 Dec said he needs a rest. The Standard says Haaland was not seen in Sunday's recovery-session footage (weak evidence, no injury reported). City have three days' rest before Everton and five before Spurs. The model has 6.9 in both weeks, so the rest risk tips it. Waiting also shows whether he was rested before the chip has to be used. Cost: a stronger opponent and injury risk.
+- **Other news:** no bans or FPL flags. Wirtz was ill before GW17. De Cuyper and Groß are on four yellows, one from a GW19 ban. Evanilson was left out in GW17 for disciplinary reasons.
+- **Process gap:** the first reviewer was not asked to check team news. Future reviews should include it. Scores with news included: 76/100 for the first advice, 91/100 for this one.
