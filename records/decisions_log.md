@@ -1701,3 +1701,16 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - From the screenshot squad: out De Cuyper, Vušković, Konsa, Neto, Ødegaard, Dewsbury-Hall, João Pedro; in Gabriel, Muharemović, Hume, Barnes, Gómez, Gibbs-White, Havertz. Captain Haaland, vice Ouattara. GW17-only score 65.2 against 65.7 for the earlier advice; supersedes it.
 - Scoring chances are a one-off estimate (xG per 90 over the season and last six games, recent minutes, opponent xG conceded, home/away), not part of `score`: Haaland 55%, Calvert-Lewin 53%, Gibbs-White 35%, Barnes 32%. Expected number of XI attackers who score: 2.5 against 2.1 before.
 - Newcastle v Man City, last five: City won four. Barnes scored three goals across them, Haaland none (he did not play in the March cup tie). Not used in the score.
+
+## GW18 — 2026-12-28 (advisory, deadline 2026-12-29 18:00Z)
+
+- **Transfer:** Tavernier -> Manzambi (£6.3m), 1 FT, no hit, £0.9m left. Team gain over keeping Tavernier: +0.7 in GW18, +3.6 over GW18-20, +8.1 over GW18-22; best single swap over 3 and 5 weeks, and also `recommend_transfers`' pick.
+- **Other buys for Tavernier (3-week gain):** Caicedo +1.8, O. Dango +1.5, Neto +1.3.
+- **Planner differs:** its first move is Groß -> Manzambi, about 1.1 better over five weeks only if Verbruggen follows (it frees a Brighton place). Overridden: Groß is first on Brighton's penalties and has the better recent chances (expected goals plus assists over the last five), and 1.1 is well inside model error.
+- **Chip:** Triple Captain on Haaland now. It expires after GW19; the model has him at 6.9 in both weeks, no doubles. Everton (A) conceded 11 in their last 6 with 1.61 expected goals against per game this season; Spurs (H, GW19) 6 and 1.11.
+- **Line-up:** GW18-only scores 67.9 with the chip, 61.0 without. Groß starts over Wirtz, although the model has Wirtz 0.2 higher, because Wirtz played 19 minutes in GW17 and predicted line-ups disagree. Raya over Kinský: level on this week's score, easier opponent. Vice Barnes.
+- **Recorded prediction:** blended scores as usual, captain counted twice (60.7).
+- **Chelsea cost:** 1 player free (Rogers), 2 costs 0.5, 3 infeasible with one transfer.
+- **League:** 13th, 984 points; 85 behind 5th, 146 behind 1st (Sinclairs11, who also captained Haaland in GW16 and GW17). No injury flags on the 15.
+- **Brighton rule, clarified:** on 26 Dec the user objected to a full Brighton defence (three players then). The cap of one logged that day was our reading; they played two in GW17. GW18 starts two, with Wirtz for Vušković offered at a 0.2 cost.
+- **Review:** separate reviewer agent, 82/100 on the first draft, 95/100 after changes.

@@ -658,3 +658,9 @@ Note (2026-12-26 08:35Z): the entry above breaks the user's one-Brighton-defensi
 ## GW17 Free Hit, as played (2026-12-26, from the official FPL picks)
 
 Supersedes the GW17 entries above. XI (3-4-3): Verbruggen; Gabriel, De Cuyper, White; Ouattara, Dewsbury-Hall, Neto, Gómez; Calvert-Lewin, João Pedro (C), Haaland (V). Bench: Kinský, then Manzambi, Hill, Ajayi. Captain was the user's choice over the advised Haaland. Prediction re-recorded to match, using scores saved before the deadline.
+
+## GW18, advised (2026-12-28, not confirmed as played)
+
+Back to the GW16 squad after the Free Hit, with Tavernier -> Manzambi. Bank £0.9m, 0 FT left after the move. Chips left: Triple Captain (advised now, expires after GW19); a new set opens in GW20.
+
+XI (4-4-2): Raya; De Cuyper, Vušković, Hall, Hill; Barnes (V), Manzambi, Rogers, Groß; Haaland (C, Triple Captain), Jackson. Bench: Kinský, then Wirtz, Ajayi, Evanilson.
