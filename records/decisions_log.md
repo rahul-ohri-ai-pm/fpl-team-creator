@@ -1730,3 +1730,8 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 ### GW18: user plays Triple Captain — 2026-12-28
 
 - The user has decided to play Triple Captain on Haaland in GW18, over the advice to hold it for GW19. It will be cancelled only on strong news that he is benched or out. Their reason: they expect chips to reset at GW19. FPL's data has the first set usable through GW19 and the new set from GW20; this was explained to them.
+
+### GW18 final team-news check — 2026-12-29 15:35Z
+
+- Keep the plan: Triple Captain on Haaland (the user's decision), vice Barnes, XI unchanged. City posted a photo of him training on Monday, and all four predicted line-ups read (three published on 29 Dec) start him. One site says a rest is likely, and Maresca has not ruled it out, so the risk remains.
+- No FPL flags on the 15. Wirtz is expected back in the XI by one report, not confirmed by Iraola; Groß still starts (0.2 apart on the model).
