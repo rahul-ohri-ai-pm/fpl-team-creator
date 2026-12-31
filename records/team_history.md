@@ -666,3 +666,7 @@ Back to the GW16 squad after the Free Hit, with Tavernier -> Manzambi. Bank £0.
 XI (4-4-2): Raya; De Cuyper, Vušković, Hall, Hill; Barnes (V), Manzambi, Rogers, Groß; Haaland (C, Triple Captain), Jackson. Bench: Kinský, then Wirtz, Ajayi, Evanilson.
 
 Update 2026-12-28: Triple Captain is no longer advised for GW18. It is held for GW19; Haaland keeps the normal armband.
+
+## GW18, as played (2026-12-29, from the official FPL picks)
+
+Tavernier -> Manzambi, Triple Captain on Haaland, vice as recorded by FPL. XI: Raya; Vušković, Hall, De Cuyper, Hill; Manzambi, Rogers, Groß, Barnes; Jackson, Haaland. Bench: Kinský, Wirtz, Evanilson, Ajayi. 60 points (provisional). Bank £0.9m, 1 FT for GW19, all first-half chips used.

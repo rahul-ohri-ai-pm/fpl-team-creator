@@ -1735,3 +1735,14 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 
 - Keep the plan: Triple Captain on Haaland (the user's decision), vice Barnes, XI unchanged. City posted a photo of him training on Monday, and all four predicted line-ups read (three published on 29 Dec) start him. One site says a rest is likely, and Maresca has not ruled it out, so the risk remains.
 - No FPL flags on the 15. Wirtz is expected back in the XI by one report, not confirmed by Iraola; Groß still starts (0.2 apart on the model).
+
+## GW19 — 2026-12-31 (advisory, deadline 2027-01-01 18:30Z)
+
+- **Transfer:** Hill -> Elvedi (£4.5m), 1 FT, no hit, £2.3m left. Team gain: +1.2 this week (+0.8 if Hill is fit), +2.5 over 3, +4.7 over 5. Best single swap for GW19, and the first move of both `recommend_transfers` and the planner. Options were ranked on the next fixture first, the user's standing rule.
+- **Other buys for Hill (this week / 3 weeks):** Hume +1.0/+1.5, Silva +1.0/+2.2, Van den Berg +0.6/+0.6.
+- **Not chosen:** selling Ajayi instead gains the same this week but frees £1.8m less (5-week plan 1.7 lower). Groß -> Caicedo is higher over 3 weeks (+3.4) but only +0.4 this week. Groß and Kinský -> Caicedo and Verbruggen for -4 loses points this week and makes three Brighton defensive players.
+- **Line-up (3-5-2):** Raya; De Cuyper, Vušković, Elvedi; Barnes (V), Wirtz, Rogers, Manzambi, Groß; Haaland (C), Jackson. Bench: Kinský, Ajayi, Hall, Evanilson. GW19-only total 63.3. Captain is close: Haaland 6.2, Barnes 6.1, Wirtz 5.8.
+- **News:** Hill has a cut head, "not even a concussion" (Rose), FPL 75%. Maresca on Haaland after GW18: needs a rest "at some point", but four days off gives him time to recover. De Cuyper and Groß are on four yellows; a fifth in GW19 bans them for GW20.
+- **Chips:** none left until the new set opens in GW20.
+- **Chelsea cost:** Rogers owned; a second costs 0.3.
+- **Review:** separate reviewer covering numbers and team news, 89/100 as drafted, about 94 with its fixes, which were applied.

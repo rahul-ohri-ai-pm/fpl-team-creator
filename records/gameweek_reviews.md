@@ -666,3 +666,7 @@ Real 104 (Bench Boost, no hit). Predicted 53.5 vs 81 on the model's XI + captain
 ## GW17 review — 2026-12-28
 
 Real 74 (Free Hit, no hit) vs predicted 53.4 (error +20.6, MAE 4.67); league average 60. Biggest misses: João Pedro C 1.2 → 17, Kinský 2.5 → 10 (benched), Haaland 6.5 → 12, O. Dango 6.3 → 1. The user's own captain beat the advised Haaland by 5 points. João Pedro's 1.2 came from short-form after injury, so a returning star is scored too low; worth a backtest, one case is not evidence. Over 16 evaluated gameweeks: mean error -6.2, MAE 15.0. No weights changed.
+
+## GW18 review — 2026-12-31 (provisional, bonus not final)
+
+Real 60 with Triple Captain (no hit), average 54. On the recorded basis (captain counted twice) predicted 60.7 vs 57, error -3.7, MAE 3.7. Haaland 2 with the chip on (EVE 0-0 MCI), played 90 minutes. Rogers 16, Barnes 15; Wirtz scored 16 on the bench. The first advice was to play the chip, then to hold it for GW19; the user played it and the final check said keep. The model rated both weeks level at 6.9, so this is a poor outcome rather than evidence of a scoring error. No weights changed.
