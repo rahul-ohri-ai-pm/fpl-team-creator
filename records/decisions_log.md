@@ -1746,3 +1746,10 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **Chips:** none left until the new set opens in GW20.
 - **Chelsea cost:** Rogers owned; a second costs 0.3.
 - **Review:** separate reviewer covering numbers and team news, 89/100 as drafted, about 94 with its fixes, which were applied.
+
+### GW19: Jackson -> João Pedro considered — 2026-12-31 (user's question)
+
+- The live model scores João Pedro 2.6 for GW19 because it counts the months he was injured. That is too low, so he was re-scored as a regular starter with form set to his season average: 6.2.
+- **If he starts:** Jackson -> João Pedro gains +1.2 this week, level with Hill -> Elvedi. If his minutes stay as the live model assumes: -1.7. Doing both for -4 loses 1.6 this week even if he starts. It also uses the whole bank (£6.9m sale + £0.9m = £7.8m, his exact price).
+- **Plan now advised:** Hill -> Elvedi this week, then Evanilson -> João Pedro in GW20 with the next free transfer, keeping Jackson. If he starts, that is +7.7 over GW19-21, against +5.7 for João Pedro now and Elvedi in GW20. It leaves £0.8m at today's prices.
+- **News:** Alonso said the Ipswich benching was caution and "We need him for the next one". A start against Newcastle is not confirmed.
