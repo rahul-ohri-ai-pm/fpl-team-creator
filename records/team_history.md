@@ -644,3 +644,25 @@ XI: Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manz
 ## GW17 Free Hit, advised at the 26 Dec re-check (not confirmed as played)
 
 XI (3-5-2): Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi, Barnes; Haaland (C), Calvert-Lewin. Bench: Kinský, then João Pedro, White, Konsa. Cost £98.2m of £101.2m. After GW17 the squad reverts to the GW16 one: bank £0.5m, 1 FT.
+
+## GW17 Free Hit, advised after the user's Brighton and goalscorer rules (not confirmed as played)
+
+Supersedes the entry above. XI (3-4-3): Verbruggen; Gabriel, Muharemović, Hill; Ouattara (V), Barnes, Gómez, Gibbs-White; Haaland (C), Calvert-Lewin, Havertz. Bench: Kinský, then Manzambi, Hume, White.
+
+## GW17 Free Hit, final advice (2026-12-26)
+
+User squad (João Pedro for Jackson). Advised XI: Verbruggen; De Cuyper, Vušković, Hill; Ouattara (V), Neto, Ødegaard, Manzambi, Dewsbury-Hall; Haaland (C), Calvert-Lewin. Bench: Kinský, then White, Konsa, João Pedro. Screenshot on 25 Dec had João Pedro captain; reviewer 74/100 as picked, 89/100 with advice. Actual final picks: check after the deadline.
+
+Note (2026-12-26 08:35Z): the entry above breaks the user's one-Brighton-defensive-player rule logged earlier today, so it does not stand. The advice is the preceding entry (Brighton and goalscorer rules).
+
+## GW17 Free Hit, as played (2026-12-26, from the official FPL picks)
+
+Supersedes the GW17 entries above. XI (3-4-3): Verbruggen; Gabriel, De Cuyper, White; Ouattara, Dewsbury-Hall, Neto, Gómez; Calvert-Lewin, João Pedro (C), Haaland (V). Bench: Kinský, then Manzambi, Hill, Ajayi. Captain was the user's choice over the advised Haaland. Prediction re-recorded to match, using scores saved before the deadline.
+
+## GW18, advised (2026-12-28, not confirmed as played)
+
+Back to the GW16 squad after the Free Hit, with Tavernier -> Manzambi. Bank £0.9m, 0 FT left after the move. Chips left: Triple Captain (advised now, expires after GW19); a new set opens in GW20.
+
+XI (4-4-2): Raya; De Cuyper, Vušković, Hall, Hill; Barnes (V), Manzambi, Rogers, Groß; Haaland (C, Triple Captain), Jackson. Bench: Kinský, then Wirtz, Ajayi, Evanilson.
+
+Update 2026-12-28: Triple Captain is no longer advised for GW18. It is held for GW19; Haaland keeps the normal armband.

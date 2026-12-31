@@ -4,7 +4,7 @@ A Fantasy Premier League transfer advisor that measures itself. A deterministic 
 
 **Why it exists.** FPL managers face around 20 transfer options a week and have no way to tell which advice is trustworthy. Most tools show data or opinions and never test their own accuracy. This one does, in the open, in `records/`.
 
-**Status.** Working: data fetch, scoring model, MILP squad and transfer optimizer, prediction log and evaluation loop, weekly review workflow, a React front end and API. Planned, not shipped: hosted public site, LLM-written explanations with groundedness checks, and a public accuracy dashboard. See [docs/AI_PRODUCT_PLAN.md](docs/AI_PRODUCT_PLAN.md) for metrics and guardrails for each.
+**Status.** Working: data fetch, scoring model, MILP squad and transfer optimizer, prediction log and evaluation loop, weekly review workflow. Planned, not shipped: a public website, LLM-written explanations with groundedness checks, and a public accuracy dashboard. See [docs/AI_PRODUCT_PLAN.md](docs/AI_PRODUCT_PLAN.md) for metrics and guardrails for each.
 
 **Built by** [Rahul Ohri](https://github.com/rahul-ohri-ai-pm), a product manager with 11 years in games, as a case study in shipping AI features with evals.
 

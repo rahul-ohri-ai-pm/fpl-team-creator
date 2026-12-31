@@ -119,6 +119,16 @@ def test_the_single_gameweek_score_is_carried_through_untouched():
     assert hz[1]["cost"] == gw[1]["cost"] and hz[1]["pos"] == gw[1]["pos"]
 
 
+def test_a_blank_scores_zero_this_week_but_keeps_its_later_weeks():
+    b = bootstrap()
+    b["elements"] = [player(1, team=1), player(2, team=3)]
+    fx = [fixture(1, 3, 4), fixture(2, 1, 2), fixture(2, 3, 4)]  # team 1 has no GW1 match
+    gw = score_players(b, fx, 1)
+    assert gw[1]["score"] == 0
+    assert gw[2]["score"] > 0
+    assert horizon_scores(b, fx, 1, horizon=2)[1]["score"] > 0
+
+
 def test_base_times_ease_reconstructs_the_single_gameweek_score():
     """horizon_scores re-applies ease onto `base`, so `base` must be exactly the
     pre-fixture half of `score` or the two views drift apart silently."""

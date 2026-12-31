@@ -12,8 +12,8 @@ by the solver rather than week by week.
 payoff a chip typically returns in a double gameweek, and lists the blank/double
 gameweeks actually on the schedule.
 
-Nothing here is ever recorded to `records/predictions.jsonl`: later-week scores are
-planning estimates, not the calibrated next-gameweek `score`.
+Nothing here is ever recorded to `records/predictions.jsonl`: these are single-gameweek
+planning estimates, not the `score` from `score_players` that calibration tracks.
 """
 from __future__ import annotations
 
@@ -78,10 +78,12 @@ def gameweek_scores(bootstrap, fixtures, next_event: int, horizon: int = 5,
                     risk_profile: str = "safe", today: _dt.date | None = None) -> tuple[dict, dict]:
     """({gw: {pid: predicted points}}, {pid: player meta}) for the next `horizon` weeks.
 
-    Week one is `score_players`' own `score` - the calibrated number. Later weeks
-    re-apply that week's fixtures to `base`, the same way `horizon_scores` does, so
-    a blank scores 0 and a double scores twice. A flagged player whose news gives a
-    return date scores on `base_fit` from the first gameweek after it.
+    Every week, the first included, applies only that week's fixtures to the calibrated
+    `base`, the same way `horizon_scores` does, so a blank scores 0 and a double scores
+    twice. `score_players`' own `score` is not used: it blends in the next three fixtures,
+    which misprices a one-week chip. A flagged player whose news gives a return date
+    scores on `base_fit` from the first gameweek after it, but never in the first week,
+    which FPL's own chance of playing already covers.
     """
     today = today or _dt.date.today()
     players = score_players(bootstrap, fixtures, next_event, risk_profile)
@@ -97,14 +99,14 @@ def gameweek_scores(bootstrap, fixtures, next_event: int, horizon: int = 5,
                 back[el["id"]] = d
 
     ease: dict = {}
-    scores = {next_event: {pid: p["score"] for pid, p in players.items()}}
-    for gw in range(next_event + 1, next_event + horizon):
+    scores = {}
+    for gw in range(next_event, next_event + horizon):
         week = {}
         for pid, p in players.items():
             key = (p["team"], p["pos"])
             if (key, gw) not in ease:
                 ease[(key, gw)] = gameweek_ease(p["pos"], p["team"], fixtures, gw, strengths)
-            fit = pid in back and gw in deadlines and deadlines[gw] >= back[pid]
+            fit = gw > next_event and pid in back and gw in deadlines and deadlines[gw] >= back[pid]
             base = p.get("base_fit", p["base"]) if fit else p["base"]
             week[pid] = round(sum(base * (0.8 + e * 0.4) for e in ease[(key, gw)]), 3)
         scores[gw] = week

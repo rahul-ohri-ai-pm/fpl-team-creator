@@ -1694,3 +1694,44 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **Chips:** Free Hit is still best used now (+8.0, against +6.0 in GW18); Triple Captain still pencilled for GW18.
 - **Version:** transfers, lineup and recorded prediction use master's `score_players`; the one-week totals and chip values use the planner in open PR 2.
 - That screenshot has João Pedro where the 25 Dec entry had Jackson; the user made that change after it was logged. The team actually saved is not confirmed; the recorded prediction is this advice.
+
+### GW17 — user limits Brighton defence and wants likely scorers (2026-12-26, advisory)
+
+- User's rules: no full Brighton defence (goalkeeper plus defenders capped at one), and favour the likeliest goalscorers. B. Fernandes stays excluded from before.
+- From the screenshot squad: out De Cuyper, Vušković, Konsa, Neto, Ødegaard, Dewsbury-Hall, João Pedro; in Gabriel, Muharemović, Hume, Barnes, Gómez, Gibbs-White, Havertz. Captain Haaland, vice Ouattara. GW17-only score 65.2 against 65.7 for the earlier advice; supersedes it.
+- Scoring chances are a one-off estimate (xG per 90 over the season and last six games, recent minutes, opponent xG conceded, home/away), not part of `score`: Haaland 55%, Calvert-Lewin 53%, Gibbs-White 35%, Barnes 32%. Expected number of XI attackers who score: 2.5 against 2.1 before.
+- Newcastle v Man City, last five: City won four. Barnes scored three goals across them, Haaland none (he did not play in the March cup tie). Not used in the score.
+
+## GW18 — 2026-12-28 (advisory, deadline 2026-12-29 18:00Z)
+
+- **Transfer:** Tavernier -> Manzambi (£6.3m), 1 FT, no hit, £0.9m left. Team gain over keeping Tavernier: +0.7 in GW18, +3.6 over GW18-20, +8.1 over GW18-22; best single swap over 3 and 5 weeks, and also `recommend_transfers`' pick.
+- **Other buys for Tavernier (3-week gain):** Caicedo +1.8, O. Dango +1.5, Neto +1.3.
+- **Planner differs:** its first move is Groß -> Manzambi, about 1.1 better over five weeks only if Verbruggen follows (it frees a Brighton place). Overridden: Groß is first on Brighton's penalties and has the better recent chances (expected goals plus assists over the last five), and 1.1 is well inside model error.
+- **Chip:** Triple Captain on Haaland now. It expires after GW19; the model has him at 6.9 in both weeks, no doubles. Everton (A) conceded 11 in their last 6 with 1.61 expected goals against per game this season; Spurs (H, GW19) 6 and 1.11.
+- **Line-up:** GW18-only scores 67.9 with the chip, 61.0 without. Groß starts over Wirtz, although the model has Wirtz 0.2 higher, because Wirtz played 19 minutes in GW17 and predicted line-ups disagree. Raya over Kinský: level on this week's score, easier opponent. Vice Barnes.
+- **Recorded prediction:** blended scores as usual, captain counted twice (60.7).
+- **Chelsea cost:** 1 player free (Rogers), 2 costs 0.5, 3 infeasible with one transfer.
+- **League:** 13th, 984 points; 85 behind 5th, 146 behind 1st (Sinclairs11, who also captained Haaland in GW16 and GW17). No injury flags on the 15.
+- **Brighton rule, clarified:** on 26 Dec the user objected to a full Brighton defence (three players then). The cap of one logged that day was our reading; they played two in GW17. GW18 starts two, with Wirtz for Vušković offered at a 0.2 cost.
+- **Review:** separate reviewer agent, 82/100 on the first draft, 95/100 after changes.
+
+### GW18 update after a separate team-news review — 2026-12-28 (advisory)
+
+- **Changed:** hold Triple Captain until GW19 (its last week). Transfer, XI, captain (Haaland, normal armband) and vice (Barnes) unchanged; GW18-only total 61.0. Supersedes the chip line above.
+- **Why:** Maresca on 28 Dec: "We need to think about resting players for sure"; he did not name Haaland, but on 23 Dec said he needs a rest. The Standard says Haaland was not seen in Sunday's recovery-session footage (weak evidence, no injury reported). City have three days' rest before Everton and five before Spurs. The model has 6.9 in both weeks, so the rest risk tips it. Waiting also shows whether he was rested before the chip has to be used. Cost: a stronger opponent and injury risk.
+- **Other news:** no bans or FPL flags. Wirtz was ill before GW17. De Cuyper and Groß are on four yellows, one from a GW19 ban. Evanilson was left out in GW17 for disciplinary reasons.
+- **Process gap:** the first reviewer was not asked to check team news. Future reviews should include it. Scores with news included: 76/100 for the first advice, 91/100 for this one.
+
+### GW18: transfer made — 2026-12-28
+
+- The user has made Tavernier -> Manzambi (0 FT left). Line-up, captain and chip are still open until the deadline.
+- **User's rule for future advice:** always give the immediate fixture more weight. They would have picked O. Dango (Coventry away). On GW18 alone the model had the two level (+0.67 against Manzambi's +0.72).
+
+### GW18: user plays Triple Captain — 2026-12-28
+
+- The user has decided to play Triple Captain on Haaland in GW18, over the advice to hold it for GW19. It will be cancelled only on strong news that he is benched or out. Their reason: they expect chips to reset at GW19. FPL's data has the first set usable through GW19 and the new set from GW20; this was explained to them.
+
+### GW18 final team-news check — 2026-12-29 15:35Z
+
+- Keep the plan: Triple Captain on Haaland (the user's decision), vice Barnes, XI unchanged. City posted a photo of him training on Monday, and all four predicted line-ups read (three published on 29 Dec) start him. One site says a rest is likely, and Maresca has not ruled it out, so the risk remains.
+- No FPL flags on the 15. Wirtz is expected back in the XI by one report, not confirmed by Iraola; Groß still starts (0.2 apart on the model).

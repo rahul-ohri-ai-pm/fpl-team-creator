@@ -375,6 +375,10 @@ def score_players(bootstrap, fixtures, next_event: int, risk_profile: str = "saf
     club_short = {t["id"]: t.get("short_name") for t in bootstrap["teams"]}
     club_id = {t.get("short_name"): t["id"] for t in bootstrap["teams"] if t.get("short_name")}
 
+    # `fixture_ease` looks past a blank to the next match, so a club with no match this
+    # gameweek needs its own check. An empty set means the schedule isn't known.
+    playing = {t for f in fixtures if f["event"] == next_event for t in (f["team_h"], f["team_a"])}
+
     out = {}
     for p in bootstrap["elements"]:
         web_name = p["web_name"]
@@ -464,6 +468,8 @@ def score_players(bootstrap, fixtures, next_event: int, risk_profile: str = "saf
         ownership = float(p["selected_by_percent"] or 0)
 
         predicted = SCORE_CALIBRATION * form * ease_mult * reliability * injury_mult
+        if playing and team_id not in playing:
+            predicted = 0.0
 
         out[p["id"]] = {
             # Predicted points, and nothing else. Summing these across an XI gives a

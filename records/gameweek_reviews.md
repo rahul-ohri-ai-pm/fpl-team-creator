@@ -662,3 +662,7 @@ Real 65 engine (64 official) vs predicted 55.4 (error +9.6, MAE 4.06, the model 
 ## GW16 review — 2026-12-25
 
 Real 104 (Bench Boost, no hit). Predicted 53.5 vs 81 on the model's XI + captain basis (error +27.5, MAE 3.16, bias +1.8); the gap to 104 is the bench. Biggest misses: Barnes (benched) 5.0 -> 18, De Cuyper 3.6 -> 14, Haaland C 5.3 -> 13. Season calibration over 15 gameweeks: -8.0 mean error (predicted 63.3 vs actual 55.3), MAE 14.6. One big positive week is no reason to retune; no weights changed.
+
+## GW17 review — 2026-12-28
+
+Real 74 (Free Hit, no hit) vs predicted 53.4 (error +20.6, MAE 4.67); league average 60. Biggest misses: João Pedro C 1.2 → 17, Kinský 2.5 → 10 (benched), Haaland 6.5 → 12, O. Dango 6.3 → 1. The user's own captain beat the advised Haaland by 5 points. João Pedro's 1.2 came from short-form after injury, so a returning star is scored too low; worth a backtest, one case is not evidence. Over 16 evaluated gameweeks: mean error -6.2, MAE 15.0. No weights changed.
