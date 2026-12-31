@@ -6,6 +6,9 @@ The short version: **every recommendation is written down with a numeric predict
 gameweek is played, and scored against reality afterwards.** Without that, no claim about the
 scoring model is falsifiable.
 
+This page covers **prediction accuracy**. Whether the written recommendation was any good, which is a
+different question, is covered by [evals/](../evals/README.md).
+
 ## The loop
 
 ```
