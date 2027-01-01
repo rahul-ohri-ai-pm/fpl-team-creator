@@ -1757,3 +1757,9 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 ### GW19: transfer made — 2027-01-01
 
 - The user made Jackson -> João Pedro (1 FT used, no hit; £0.0m left at the last prices seen). Line-up, bench order, captain and vice are to be confirmed in the final news check before the deadline.
+
+### GW19: final team-news check — 2027-01-01 16:05Z
+
+- **Line-up (3-5-2):** Raya; De Cuyper, Vušković, Ajayi; Barnes (V), Wirtz, Rogers, Manzambi, Groß; Haaland (C), João Pedro. Bench: Kinský, Hill, Hall, Evanilson. GW19-only total 63.5 with Haaland captain and João Pedro scored as a regular starter (6.3); the recorded prediction keeps the live model's lower score for him.
+- **News:** all eleven starters are in the predicted line-ups read. Alonso gave no update on João Pedro on Friday. Hill still needs an assessment (75%); he is first sub because he is skipped if he does not play. Nobody in the XI is flagged by FPL.
+- No hit advised.
