@@ -1763,3 +1763,7 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **Line-up (3-5-2):** Raya; De Cuyper, Vušković, Ajayi; Barnes (V), Wirtz, Rogers, Manzambi, Groß; Haaland (C), João Pedro. Bench: Kinský, Hill, Hall, Evanilson. GW19-only total 63.5 with Haaland captain and João Pedro scored as a regular starter (6.3); the recorded prediction keeps the live model's lower score for him.
 - **News:** all eleven starters are in the predicted line-ups read. Alonso gave no update on João Pedro on Friday. Hill still needs an assessment (75%); he is first sub because he is skipped if he does not play. Nobody in the XI is flagged by FPL.
 - No hit advised.
+
+### GW19: correction to the final line-up — 2027-01-01
+
+- Hill starts and Ajayi is first sub, then Hall and Evanilson. This replaces the entry above, which had them the other way round. Hill is about 3.9 if he plays (his 3.0 already includes the 25% chance he misses out), and Ajayi (3.5) comes on automatically if he plays no minutes, so starting Hill is worth about 0.3 more. Everything else is unchanged.
