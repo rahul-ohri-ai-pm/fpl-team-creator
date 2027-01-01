@@ -1753,3 +1753,7 @@ The four-game fixture average was wrong for a one-week chip (user caught it). Ga
 - **If he starts:** Jackson -> João Pedro gains +1.2 this week, level with Hill -> Elvedi. If his minutes stay as the live model assumes: -1.7. Doing both for -4 loses 1.6 this week even if he starts. It also uses the whole bank (£6.9m sale + £0.9m = £7.8m, his exact price).
 - **Plan now advised:** Hill -> Elvedi this week, then Evanilson -> João Pedro in GW20 with the next free transfer, keeping Jackson. If he starts, that is +7.7 over GW19-21, against +5.7 for João Pedro now and Elvedi in GW20. It leaves £0.8m at today's prices.
 - **News:** Alonso said the Ipswich benching was caution and "We need him for the next one". A start against Newcastle is not confirmed.
+
+### GW19: transfer made — 2027-01-01
+
+- The user made Jackson -> João Pedro (1 FT used, no hit; £0.0m left at the last prices seen). Line-up, bench order, captain and vice are to be confirmed in the final news check before the deadline.
