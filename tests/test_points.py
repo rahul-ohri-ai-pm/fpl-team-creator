@@ -56,3 +56,14 @@ def test_moves_match_the_logged_teams():
             assert {into for _, into in m["swaps"]} <= set(pred["starters"] + pred["bench"])
     cases = {c["id"] for c in json.load(open(points.MOVES_PATH.replace("moves", "cases"), encoding="utf-8"))}
     assert cases == {m["case"] for m in moves if "case" in m}
+
+
+def test_triple_captain_against_vice_best_and_holding():
+    picks = {"picks": [{"element": i, "is_captain": i == 9, "is_vice_captain": i == 5,
+                        "multiplier": 3 if i == 9 else int(i < 11)} for i in range(15)]}
+    weeks = {1: live({9: 3, 5: 8, 6: 10, 13: 20}), 2: live({9: 7})}
+    got = points.triple_captain(1, picks, weeks)
+    assert (got["extra"], got["vice"], got["best"], got["best_id"], got["held"]) == (3, 10, 14, 6, 7)
+    assert points.triple_captain(2, picks, weeks)["held"] is None
+    weeks[1] = live({5: 8}, absent=[9])  # captain did not play: the vice is tripled
+    assert points.triple_captain(1, picks, weeks)["extra"] == 8
