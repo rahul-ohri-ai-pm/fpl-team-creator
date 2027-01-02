@@ -7,7 +7,8 @@ gameweek is played, and scored against reality afterwards.** Without that, no cl
 scoring model is falsifiable.
 
 This page covers **prediction accuracy**. Whether the written recommendation was any good, which is a
-different question, is covered by [evals/](../evals/README.md).
+different question, is covered by [evals/](../evals/README.md). So is the number that matters most: the real points
+the advice gained (`python -m evals.points`).
 
 ## The loop
 
