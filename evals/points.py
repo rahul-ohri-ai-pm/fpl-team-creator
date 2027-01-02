@@ -83,6 +83,25 @@ def score_move(move: dict, predictions: list[dict], live: dict, positions: dict)
     return {"weeks": weeks, "gain": gain(advised, move["hit"]), "options": options}
 
 
+def triple_captain(gw: int, picks: dict, live: dict) -> dict:
+    """What a played Triple Captain was worth, in points on the gameweek score.
+
+    `extra` is the gain over a normal armband on the same player. `vice` and `best` are the gain from
+    tripling the vice-captain or the best starter instead (the played captain then counts once).
+    `held` is the extra from the same player a gameweek later, None until that gameweek is final.
+    """
+    points, minutes = actual_points(live[gw]), actual_minutes(live[gw])
+    cap = next(p["element"] for p in picks["picks"] if p["is_captain"])
+    vice = next(p["element"] for p in picks["picks"] if p["is_vice_captain"])
+    tripled = cap if minutes.get(cap) else vice
+    best = max((p["element"] for p in picks["picks"] if p["multiplier"]), key=lambda p: points.get(p, 0))
+    extra = points.get(tripled, 0)
+    return {"captain": tripled, "extra": extra,
+            "vice": 2 * (points.get(vice, 0) - extra), "vice_id": vice,
+            "best": 2 * (points.get(best, 0) - extra), "best_id": best,
+            "held": actual_points(live[gw + 1]).get(tripled, 0) if gw + 1 in live else None}
+
+
 def main() -> None:
     boot = get_bootstrap()
     done = [e["id"] for e in boot["events"] if e["finished"] and e["data_checked"]]
@@ -145,6 +164,14 @@ def main() -> None:
     advised_c, haaland, best = map(sum, zip(*captains))
     print(f"\n3. CAPTAIN over {len(captains)} GWs (points before doubling): advised {advised_c}, "
           f"always Haaland {haaland}, best starter with hindsight {best}")
+
+    print("\n4. TRIPLE CAPTAIN: points the chip added to the gameweek score")
+    for g in done:
+        if picks[g]["active_chip"] == "3xc":
+            t = triple_captain(g, picks[g], live)
+            print(f"GW{g} {names[t['captain']]}: {t['extra']:+} over a normal armband. Tripling instead: vice "
+                  f"{names[t['vice_id']]} {t['vice']:+}, best with hindsight {names[t['best_id']]} {t['best']:+}. "
+                  f"Held for GW{g + 1}: {'not final yet' if t['held'] is None else format(t['held'], '+')}")
 
 
 if __name__ == "__main__":

@@ -28,6 +28,8 @@ It needs the internet for FPL's public results, and costs nothing. It prints thr
 2. **Whole team**: the team advised each week, against the one you played and the FPL average. Your own Bench Boost
    and Triple Captain points are left out of the comparison.
 3. **Captain**: the advised captain, against always picking Haaland.
+4. **Triple Captain**: what the chip added when it was played, against tripling your vice-captain or the best
+   starter instead, and against holding it one more gameweek.
 
 How to read it:
 
