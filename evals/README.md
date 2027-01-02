@@ -10,10 +10,44 @@ recommendations from `records/decisions_log.md`, from GW1 to GW17. Nothing in it
 | [cases.json](cases.json) | Facts for the code checks, with quotes from the records. Has the answers, so read it last |
 | [clubs.json](clubs.json) | Each player's club, with the quote from the records that says so |
 | `run.py` | Runs the checks |
+| `points.py`, [moves.json](moves.json) | The main measure: real FPL points the advice gained |
 
-## Which ones to label
+## The main measure: points
 
-You don't need to label all 24. Start with the eight you followed, because that is the
+The goal is the team that scores the most points, so that is what the advice is judged on. The pass or fail
+labels below are side notes that explain *why* advice was or wasn't convincing; you don't have to fill them in.
+
+```
+python -m evals.points
+```
+
+It needs the internet for FPL's public results, and costs nothing. It prints three things:
+
+1. **Transfers and chips**: points gained over doing nothing, after any hit, for the next gameweek and the next three.
+   The captain's bonus is left out of transfers, so the two don't get mixed up.
+2. **Whole team**: the team advised each week, against the one you played and the FPL average. Your own Bench Boost
+   and Triple Captain points are left out of the comparison.
+3. **Captain**: the advised captain, against always picking Haaland.
+
+How to read it:
+
+- Teams are the ones logged before each deadline. Only the points are looked up afterwards.
+- "Doing nothing" keeps the sold player in the bought player's place, with FPL's automatic substitutions. The
+  line-up is frozen for all three weeks, and transfers skip GW17 because the Free Hit team played instead.
+- Totals count one piece of advice per week, marked `*`: the last one given before you overruled it. Later advice
+  built around your own choice is listed but not counted. Corrections to a fact, like having one free
+  transfer and not two, aren't overrules.
+- Doing nothing is a low bar when the sold player is injured. Beating it doesn't prove the best player was bought.
+- An option that sells a benched player shows "can't tell", because nobody logged whether the new player would start.
+- GW16 and GW18 have fewer than three gameweeks so far. Three-week windows also overlap, so the three-week total isn't the same as points on the season score.
+- One gameweek is mostly luck. Look at the totals and patterns, not a single row.
+
+After each week's advice, add a line to `moves.json`: the gameweek, the line number in `records/predictions.jsonl`,
+the players swapped (out, in), any hit, and the other options you were shown.
+
+## Which ones to label, if you want to
+
+Start with the eight you followed, because that is the
 advice you acted on: GW3, GW5 (hold), GW6 (deadline), GW7 (one transfer), GW8, GW9, GW10 and GW11 (Konsa).
 
 `cases.json` records what you did after each one, and `run.py` prints it in a **followed** column:

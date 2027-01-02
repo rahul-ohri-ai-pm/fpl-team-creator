@@ -134,6 +134,8 @@ tolerance, and favourite club / loyalty mode - don't hardcode any of these.
      the reasoning and the optimizer's net (hit-adjusted) score.
    - `records/team_history.md` - the new squad snapshot: bank, value, free transfers, chip status,
      full squad, starting XI/formation, captain/vice.
+   - `evals/moves.json` - one line for this week's advice and the other options shown, so
+     `python -m evals.points` can score it on real points later (format: `evals/README.md`).
 
 11. **Report back concisely.** Lead with last gameweek's predicted vs actual, then the final squad
    changes (if any), captain/vice, and a one-line reason each. **Always present the final 15 as a
